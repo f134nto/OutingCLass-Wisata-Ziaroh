@@ -350,8 +350,11 @@
                         <button onclick="window.print()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition shadow-sm font-semibold text-sm flex items-center gap-2">
                             <i class="fa-solid fa-print"></i> Cetak / Print
                         </button>
-                        <button onclick="exportDenahCSV()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition shadow-sm font-semibold text-sm flex items-center gap-2">
-                            <i class="fa-solid fa-file-excel text-emerald-600"></i> Unduh CSV
+                        <button onclick="exportDenahExcel()" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition shadow-sm font-bold text-sm flex items-center gap-2" title="Unduh denah kursi bus ini ke Excel (.xlsx) dengan kolom rapi">
+                            <i class="fa-solid fa-file-excel"></i> Unduh Excel
+                        </button>
+                        <button onclick="exportDenahCSV()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition shadow-sm font-semibold text-sm flex items-center gap-2" title="Unduh format CSV">
+                            <i class="fa-solid fa-file-csv"></i> CSV
                         </button>
                         <button onclick="openClearAllModal()" class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl transition border border-rose-200 font-semibold text-sm flex items-center gap-2">
                             <i class="fa-solid fa-eraser"></i> Kosongkan Kursi
@@ -442,8 +445,11 @@
                             <button onclick="openDeleteAllModal()" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl transition border border-rose-200 font-semibold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-trash-can"></i> Hapus Semua
                             </button>
-                            <button onclick="exportDaftarCSV()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition font-semibold text-xs flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-file-arrow-down text-emerald-600"></i> Unduh CSV
+                            <button onclick="exportDaftarExcel()" class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition shadow-sm font-bold text-xs flex items-center justify-center gap-1.5" title="Unduh data siswa bus ini ke Excel (.xlsx) dengan kolom rapi: NO, Nama, L/P, Kelas, dll.">
+                                <i class="fa-solid fa-file-excel"></i> Unduh Excel
+                            </button>
+                            <button onclick="exportDaftarCSV()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition font-semibold text-xs flex items-center justify-center gap-1.5" title="Unduh format CSV">
+                                <i class="fa-solid fa-file-csv"></i> Unduh CSV
                             </button>
                             
                             <input type="file" id="excel-upload" accept=".xlsx, .xls, .csv, .htm, .html" class="hidden" onchange="handleExcelUpload(event)">
@@ -503,8 +509,11 @@
                             <p class="text-slate-500 text-xs mt-1">Atur penempatan peserta kamar hotel secara fleksibel.</p>
                         </div>
                         <div class="flex flex-wrap gap-2 no-print">
-                            <button onclick="exportKamarCSV()" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition shadow-sm font-semibold text-xs flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-arrow-down"></i> Unduh CSV
+                            <button onclick="exportKamarExcel()" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition shadow-sm font-bold text-xs flex items-center gap-1.5" title="Unduh data kamar hotel ke Excel (.xlsx) dengan kolom rapi">
+                                <i class="fa-solid fa-file-excel"></i> Unduh Excel
+                            </button>
+                            <button onclick="exportKamarCSV()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition font-semibold text-xs flex items-center gap-1.5" title="Unduh format CSV">
+                                <i class="fa-solid fa-file-csv"></i> CSV
                             </button>
                             <button onclick="openHotelModal()" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl transition shadow-md shadow-indigo-500/20 font-semibold text-xs flex items-center gap-1.5">
                                 <i class="fa-solid fa-user-plus"></i> Tambah Anggota
@@ -542,8 +551,11 @@
                         <button onclick="sendBusRekapToWA()" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white rounded-xl transition shadow-sm font-semibold text-xs flex items-center gap-1.5" title="Kirim rekapitulasi data siswa lunas bus ini ke Grup WhatsApp">
                             <i class="fa-brands fa-whatsapp text-sm"></i> Kirim Rekap ke Grup WA
                         </button>
-                        <button onclick="exportRekapBusCSV()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition font-semibold text-xs flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-arrow-down text-emerald-600"></i> Unduh CSV
+                        <button onclick="exportRekapBusExcel()" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition shadow-sm font-bold text-xs flex items-center gap-1.5" title="Unduh rekapitulasi data siswa lunas bus ini ke Excel (.xlsx)">
+                            <i class="fa-solid fa-file-excel"></i> Unduh Excel
+                        </button>
+                        <button onclick="exportRekapBusCSV()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition font-semibold text-xs flex items-center gap-1.5" title="Unduh format CSV">
+                            <i class="fa-solid fa-file-csv"></i> CSV
                         </button>
                     </div>
 
@@ -578,9 +590,12 @@
                         </h2>
                         <p class="text-slate-500 text-sm">Akumulasi total siswa dan rincian per kelas dari BIS 1 sampai BIS 7.</p>
                     </div>
-                    <div class="no-print">
-                        <button onclick="exportRekapGlobalCSV()" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition shadow-sm font-semibold text-sm flex items-center gap-2">
-                            <i class="fa-solid fa-file-arrow-down"></i> Unduh CSV Global
+                    <div class="no-print flex flex-wrap gap-2">
+                        <button onclick="exportRekapGlobalExcel()" class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl transition shadow-sm font-bold text-sm flex items-center gap-2" title="Unduh rekapitulasi semua armada ke Excel (.xlsx) dengan kolom rapi">
+                            <i class="fa-solid fa-file-excel"></i> Unduh Excel Global
+                        </button>
+                        <button onclick="exportRekapGlobalCSV()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition font-semibold text-sm flex items-center gap-2" title="Unduh format CSV">
+                            <i class="fa-solid fa-file-csv"></i> CSV Global
                         </button>
                     </div>
                 </div>
@@ -608,6 +623,175 @@
                         </tfoot>
                     </table>
                 </div>
+            </div>
+        </div>
+
+        <!-- VIEW FITUR KURSI: SISWA BELUM MASUK BIS / BELUM DAPAT KURSI (SETELAH REKAP SEMUA) -->
+        <div id="kursi-view" class="hidden">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-6 sm:p-8 mb-8">
+                
+                <!-- Hidden file input for Excel upload -->
+                <input type="file" id="kursi-excel-file-input" class="hidden" accept=".xlsx, .xls, .csv" onchange="handleKursiExcelUpload(event)">
+
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 pb-4 border-b border-slate-100 gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mb-1 flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base border border-purple-200 shadow-xs">
+                                <i class="fa-solid fa-bus"></i>
+                            </span>
+                            Data Siswa Belum Dapat BIS
+                        </h2>
+                        <p class="text-slate-500 text-sm">Menampung daftar siswa yang sudah pilih kaos (atau belum pilih ukuran) namun belum dimasukkan ke armada BIS 1 s/d 7.</p>
+                    </div>
+                    <div class="no-print flex flex-wrap items-center gap-2">
+                        <!-- Tombol Tambah Sendiri -->
+                        <button onclick="openTambahKursiModal()" class="px-4 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl transition shadow-sm font-bold text-xs sm:text-sm flex items-center gap-1.5" title="Tambah siswa manual ke daftar tunggu">
+                            <i class="fa-solid fa-user-plus"></i> + Tambah Siswa Sendiri
+                        </button>
+                        <!-- Tombol Upload Excel -->
+                        <button onclick="document.getElementById('kursi-excel-file-input').click()" class="px-3.5 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl transition font-bold text-xs sm:text-sm flex items-center gap-1.5" title="Upload data siswa dari file Excel">
+                            <i class="fa-solid fa-file-excel text-emerald-600"></i> Upload Excel
+                        </button>
+                        <!-- Tombol Unduh Excel -->
+                        <button onclick="exportKursiExcel()" class="px-3.5 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl transition font-bold text-xs sm:text-sm flex items-center gap-1.5" title="Unduh ke Excel (.xlsx)">
+                            <i class="fa-solid fa-download text-emerald-600"></i> Excel
+                        </button>
+                        <!-- Tombol Unduh CSV -->
+                        <button onclick="exportKursiCSV()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition font-semibold text-xs sm:text-sm flex items-center gap-1.5" title="Unduh ke CSV (.csv)">
+                            <i class="fa-solid fa-file-csv"></i> CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Statistik & Ringkasan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-purple-500/10 to-indigo-500/10 border border-purple-200">
+                        <span class="text-xs font-bold text-purple-900 uppercase tracking-wider block mb-1">Total Belum Dapat BIS</span>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kursi-unseated-count" class="text-2xl font-black text-purple-700">0</span>
+                            <span class="text-xs text-purple-600 font-semibold">Siswa</span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-blue-500/10 border border-indigo-200">
+                        <span class="text-xs font-bold text-indigo-900 uppercase tracking-wider block mb-1">Sudah Pilih Kaos</span>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kursi-count-kaos" class="text-2xl font-black text-indigo-700">0</span>
+                            <span class="text-xs text-indigo-600 font-semibold">Siswa</span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 to-orange-500/10 border border-amber-200">
+                        <span class="text-xs font-bold text-amber-900 uppercase tracking-wider block mb-1">Belum Pilih Ukuran (Bisa Ikut)</span>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kursi-count-nokaos" class="text-2xl font-black text-amber-700">0</span>
+                            <span class="text-xs text-amber-600 font-semibold">Siswa</span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-200">
+                        <span class="text-xs font-bold text-emerald-900 uppercase tracking-wider block mb-1">Total Kursi Kosong Bus</span>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kursi-empty-seats-count" class="text-2xl font-black text-emerald-700">0</span>
+                            <span class="text-xs text-emerald-600 font-semibold">Kursi Tersedia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontrol Filter & Pencarian -->
+                <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- Filter Status Kaos -->
+                        <div class="flex items-center gap-1.5">
+                            <label for="kursi-filter-kaos" class="text-xs font-bold text-slate-600">Kaos:</label>
+                            <select id="kursi-filter-kaos" onchange="renderKursiBelumDapatTable()" class="text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer shadow-xs">
+                                <option value="ALL">Semua Kaos</option>
+                                <option value="PILIH">Sudah Pilih Kaos</option>
+                                <option value="BELUM">Belum Pilih Ukuran</option>
+                            </select>
+                        </div>
+
+                        <!-- Filter Kelas -->
+                        <div class="flex items-center gap-1.5">
+                            <label for="kursi-filter-class" class="text-xs font-bold text-slate-600">Kelas:</label>
+                            <select id="kursi-filter-class" onchange="renderKursiBelumDapatTable()" class="text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer shadow-xs">
+                                <option value="ALL">Semua Kelas</option>
+                            </select>
+                        </div>
+
+                        <!-- Filter Gender -->
+                        <div class="flex items-center gap-1.5">
+                            <label for="kursi-filter-gender" class="text-xs font-bold text-slate-600">L/P:</label>
+                            <select id="kursi-filter-gender" onchange="renderKursiBelumDapatTable()" class="text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer shadow-xs">
+                                <option value="ALL">Semua (L/P)</option>
+                                <option value="L">Laki-laki (L)</option>
+                                <option value="P">Perempuan (P)</option>
+                            </select>
+                        </div>
+
+                        <!-- Filter Rencana BIS -->
+                        <div class="flex items-center gap-1.5">
+                            <label for="kursi-filter-bus" class="text-xs font-bold text-slate-600">Rencana:</label>
+                            <select id="kursi-filter-bus" onchange="renderKursiBelumDapatTable()" class="text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer shadow-xs">
+                                <option value="ALL">Semua Rencana BIS</option>
+                                <option value="UNSET">Belum Ditentukan</option>
+                                <option value="1">Rencana BIS 1</option>
+                                <option value="2">Rencana BIS 2</option>
+                                <option value="3">Rencana BIS 3</option>
+                                <option value="4">Rencana BIS 4</option>
+                                <option value="5">Rencana BIS 5</option>
+                                <option value="6">Rencana BIS 6</option>
+                                <option value="7">Rencana BIS 7</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Pencarian -->
+                    <div class="relative w-full md:w-64">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-xs">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="kursi-search-input" oninput="renderKursiBelumDapatTable()" placeholder="Cari nama siswa..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                </div>
+
+                <!-- Tabel Siswa Belum Masuk BIS (No, Nama, L/P, Kelas, Kaos, Status BIS, Aksi) -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 mb-4">
+                    <table class="w-full text-left border-collapse min-w-[760px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-700 border-b border-slate-200 text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-4 font-bold w-14 text-center">No</th>
+                                <th class="py-3.5 px-4 font-bold">Nama Siswa</th>
+                                <th class="py-3.5 px-4 font-bold text-center w-16">L/P</th>
+                                <th class="py-3.5 px-4 font-bold text-center w-24">Kelas</th>
+                                <th class="py-3.5 px-4 font-bold text-center w-36">Ukuran Kaos</th>
+                                <th class="py-3.5 px-4 font-bold text-center w-40">Status BIS</th>
+                                <th class="py-3.5 px-4 font-bold text-center w-52">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kursi-table-body" class="divide-y divide-slate-100 text-sm bg-white">
+                            <!-- Rendered via JS -->
+                        </tbody>
+                        <tfoot id="kursi-table-foot" class="bg-slate-50/90 border-t border-slate-200 font-bold text-slate-800">
+                            <!-- Rendered via JS -->
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Empty State jika belum ada siswa di daftar -->
+                <div id="kursi-empty-state" class="hidden flex-col items-center justify-center py-12 text-center bg-slate-50/50 rounded-2xl border border-dashed border-slate-200 p-8 my-4">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-clipboard-user"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-800">Belum Ada Siswa di Daftar Belum Masuk BIS</h4>
+                    <p class="text-xs text-slate-500 max-w-md mt-1 mb-4">Semua siswa sudah masuk ke armada BIS 1 s/d 7, atau belum ada siswa yang ditambahkan ke daftar tunggu ini.</p>
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <button onclick="openTambahKursiModal()" class="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-bold text-xs shadow-xs hover:from-purple-700 hover:to-indigo-700 transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Tambah Siswa Sendiri
+                        </button>
+                        <button onclick="syncSiswaKaosKeKursi()" class="px-4 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl font-bold text-xs transition">
+                            <i class="fa-solid fa-bolt mr-1"></i> Tarik Siswa Kaos
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -1782,6 +1966,136 @@
         </div>
     </div>
 
+    <!-- MODAL: TAMBAH SISWA BELUM MASUK BIS / BELUM DAPAT KURSI -->
+    <div id="kursi-tambah-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-md hidden z-50 flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 sm:p-7 transform scale-95 transition-transform duration-300 mx-4 border border-slate-100">
+            <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-100">
+                <h3 id="kursi-modal-title" class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm border border-purple-200">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </span>
+                    Tambah Siswa (Belum Ada BIS)
+                </h3>
+                <button type="button" onclick="closeModalById('kursi-tambah-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="form-tambah-kursi" onsubmit="event.preventDefault(); saveTambahKursiSiswa();">
+                <input type="hidden" id="kursi-input-id">
+
+                <div class="mb-4">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+                    <input type="text" id="kursi-input-name" required placeholder="Contoh: Muhammad Rizki" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Jenis Kelamin</label>
+                        <select id="kursi-input-gender" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                            <option value="">- Pilih L/P -</option>
+                            <option value="L">L (Laki-laki)</option>
+                            <option value="P">P (Perempuan)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Kelas <span class="text-rose-500">*</span></label>
+                        <select id="kursi-input-class" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                            <option value="8A">Kelas 8A</option>
+                            <option value="8B">Kelas 8B</option>
+                            <option value="8C">Kelas 8C</option>
+                            <option value="8D">Kelas 8D</option>
+                            <option value="8E">Kelas 8E</option>
+                            <option value="8F">Kelas 8F</option>
+                            <option value="8G">Kelas 8G</option>
+                            <option value="8H">Kelas 8H</option>
+                            <option value="8I">Kelas 8I</option>
+                            <option value="8J">Kelas 8J</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Rencana Penempatan BIS (Opsional)</label>
+                    <select id="kursi-input-target-bus" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-purple-500 focus:outline-none cursor-pointer">
+                        <option value="">Belum Ditentukan (Menunggu Kuota)</option>
+                        <option value="1">Rencana BIS 1</option>
+                        <option value="2">Rencana BIS 2</option>
+                        <option value="3">Rencana BIS 3</option>
+                        <option value="4">Rencana BIS 4</option>
+                        <option value="5">Rencana BIS 5</option>
+                        <option value="6">Rencana BIS 6</option>
+                        <option value="7">Rencana BIS 7</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModalById('kursi-tambah-modal')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl font-bold shadow-md shadow-purple-500/20 text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-check"></i> Simpan Siswa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ALOKASIKAN KURSI CEPAT SISWA BELUM DAPAT KURSI -->
+    <div id="pilih-kursi-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-md hidden z-50 flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full mx-4 shadow-2xl border border-slate-100 transform transition-all duration-300 scale-95">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm border border-purple-200">
+                        <i class="fa-solid fa-chair"></i>
+                    </span>
+                    Alokasikan Kursi Bus
+                </h3>
+                <button type="button" onclick="closeModalById('pilih-kursi-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-purple-50/60 border border-purple-200/80 mb-5">
+                <div class="text-[10px] text-purple-700 font-bold uppercase tracking-wider mb-0.5">Nama Siswa:</div>
+                <div id="pilih-kursi-student-name" class="text-base font-extrabold text-slate-900">-</div>
+                <div id="pilih-kursi-student-info" class="text-xs font-semibold text-purple-800 mt-0.5">-</div>
+            </div>
+
+            <form id="pilih-kursi-form" onsubmit="event.preventDefault(); saveQuickSeatAssignment();">
+                <input type="hidden" id="pilih-kursi-student-id">
+                
+                <div class="mb-4">
+                    <label for="pilih-kursi-bus-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Armada BIS Tujuan:</label>
+                    <select id="pilih-kursi-bus-select" onchange="updateEmptySeatsDropdown()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:ring-2 focus:ring-purple-500 outline-none cursor-pointer">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+
+                <div class="mb-5">
+                    <label for="pilih-kursi-seat-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5 flex justify-between items-center">
+                        <span>Pilih Nomor Kursi Kosong:</span>
+                        <span id="pilih-kursi-badge-count" class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200"></span>
+                    </label>
+                    <select id="pilih-kursi-seat-select" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:ring-2 focus:ring-purple-500 outline-none cursor-pointer">
+                        <!-- Populated by JS -->
+                    </select>
+                    <p id="pilih-kursi-empty-info" class="text-[11px] text-slate-500 mt-1.5"></p>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModalById('pilih-kursi-modal')" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-xl hover:bg-slate-200 transition font-semibold text-xs">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl transition shadow-md shadow-purple-500/20 font-bold text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-check"></i> Simpan Kursi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         // ============================================================
         // GLOBAL STATE & DATA STORAGE
@@ -1790,6 +2104,7 @@
         let hotelRooms = []; 
         let kaosData = [];   
         let pendampingData = [];
+        let siswaBelumBis = [];
         let currentBus = 1;
         const totalBuses = 7;
         let activeViewMode = 'bus'; 
@@ -1833,13 +2148,16 @@
         const savedPendamping = safeLoadJSON('pendampingDataV1');
         if (savedPendamping) pendampingData = savedPendamping;
 
+        const savedSiswaBelumBis = safeLoadJSON('siswaBelumBisDataV1');
+        if (savedSiswaBelumBis) siswaBelumBis = savedSiswaBelumBis;
+
         // ============================================================
         // CSV ESCAPE HELPER
         // ============================================================
         function escapeCSV(value) {
             if (value === null || value === undefined) return '';
-            const str = String(value);
-            if (str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
+            const str = String(value).trim();
+            if (str.includes(';') || str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
                 return '"' + str.replace(/"/g, '""') + '"';
             }
             return str;
@@ -2000,6 +2318,25 @@
             };
             container.appendChild(globalBtn);
 
+            // ============================================================
+            // TOMBOL FITUR BELUM DAPAT BIS (TEPAT SETELAH REKAP SEMUA)
+            // ============================================================
+            const unseatedList = (typeof getAllSiswaBelumDapatBis === 'function') ? getAllSiswaBelumDapatBis() : [];
+            const unseatedCount = unseatedList.length;
+            const kursiBtn = document.createElement('button');
+            const isKursi = (activeViewMode === 'kursi');
+            kursiBtn.className = isKursi
+                ? 'px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all shadow-md bg-gradient-to-r from-purple-600 to-indigo-600 text-white border border-purple-300/40 ring-2 ring-purple-400/30 scale-105'
+                : 'px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap transition-all bg-purple-500/20 text-purple-200 hover:text-white border border-purple-400/30 hover:bg-purple-500/30 backdrop-blur-sm';
+            kursiBtn.innerHTML = `<i class="fa-solid fa-bus mr-1.5"></i> Belum Dapat BIS <span class="ml-1 px-1.5 py-0.5 text-[10px] bg-purple-950/70 rounded-full font-bold border border-purple-400/40">${unseatedCount}</span>`;
+            kursiBtn.title = "Daftar siswa yang sudah pilih kaos / aktif tetapi belum dimasukkan ke armada BIS";
+            kursiBtn.onclick = () => {
+                activeViewMode = 'kursi';
+                renderBusSelector();
+                applyKursiView();
+            };
+            container.appendChild(kursiBtn);
+
             // Tombol Kaos
             const kaosBtn = document.createElement('button');
             const isKaos = (activeViewMode === 'kaos');
@@ -2064,6 +2401,7 @@
         function applyGlobalView() {
             const busView = document.getElementById('bus-specific-view');
             const globalView = document.getElementById('global-rekap-view');
+            const kursiView = document.getElementById('kursi-view');
             const kaosView = document.getElementById('kaos-view');
             const pendampingView = document.getElementById('pendamping-view');
             const tidakIkutView = document.getElementById('siswa-tidak-ikut-view');
@@ -2073,6 +2411,7 @@
 
             busView.classList.add('hidden');
             globalView.classList.add('hidden');
+            if (kursiView) kursiView.classList.add('hidden');
             kaosView.classList.add('hidden');
             pendampingView.classList.add('hidden');
             if (tidakIkutView) tidakIkutView.classList.add('hidden');
@@ -2083,6 +2422,10 @@
                 globalView.classList.remove('hidden');
                 mainTitle.innerText = "Rekap Semua";
                 renderRekapGlobal();
+            } else if (activeViewMode === 'kursi') {
+                if (kursiView) kursiView.classList.remove('hidden');
+                mainTitle.innerText = "Siswa Belum Masuk BIS";
+                renderKursiBelumDapatTable();
             } else if (activeViewMode === 'kaos') {
                 kaosView.classList.remove('hidden');
                 mainTitle.innerText = "Data Kaos";
@@ -2102,6 +2445,12 @@
                 mainTitle.innerText = `BIS ${currentBus}`;
                 switchTab(currentTab);
             }
+        }
+
+        function applyKursiView() {
+            activeViewMode = 'kursi';
+            renderBusSelector();
+            applyGlobalView();
         }
 
         function applyKaosView() {
@@ -2728,11 +3077,15 @@
                 renderKaosTable();
                 renderBusSelector();
                 if (!newSize || newSize === '' || newSize === '-') {
+                    showToast(`Ukuran ${escapeHTML(item.name)} belum dipilih. Siswa tetap bisa ikut outing ziarah.`, 'info');
+                } else if (newSize === 'Tidak Ikut') {
                     syncSiswaTidakIkutEnforcement();
-                    showToast(`Ukuran ${escapeHTML(item.name)} dikosongkan. Siswa otomatis masuk daftar Siswa Tidak Ikut.`, 'warning');
+                    showToast(`Status ${escapeHTML(item.name)} diatur ke TIDAK IKUT ziarah.`, 'warning');
                 } else {
                     showToast(`Ukuran ${escapeHTML(item.name)} diatur ke ${newSize}. Siswa aktif mengikuti outing.`, 'success');
                 }
+                renderBusSelector();
+                if (typeof renderKursiBelumDapatTable === 'function') renderKursiBelumDapatTable();
             }
         }
 
@@ -2766,10 +3119,14 @@
 
             let counts = { S: 0, M: 0, L: 0, XL: 0, XXL: 0, XXXL: 0 };
             let unassigned = 0;
+            let tidakIkutCount = 0;
 
             list.forEach((item, index) => {
-                if (item.size && counts[item.size] !== undefined) {
-                    counts[item.size]++;
+                const s = item.size ? item.size.trim() : '';
+                if (s && counts[s] !== undefined) {
+                    counts[s]++;
+                } else if (s === 'Tidak Ikut' || s.toUpperCase() === 'TIDAK IKUT') {
+                    tidakIkutCount++;
                 } else {
                     unassigned++;
                 }
@@ -2777,35 +3134,52 @@
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-indigo-50/30 transition-colors border-b border-slate-100';
 
-                // Size cell: Jika belum ada ukuran, tampilkan select dropdown untuk pilih cepat.
-                // Jika sudah ada ukuran, tampilkan badge ukuran + dropdown untuk ubah cepat.
+                // Size cell:
                 let sizeHTML = '';
-                if (item.size && validKaosSizes.includes(item.size)) {
+                if (s === 'Tidak Ikut' || s.toUpperCase() === 'TIDAK IKUT') {
                     sizeHTML = `
                         <div class="flex items-center justify-center gap-1.5">
-                            <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-black border border-indigo-200 text-xs min-w-[38px]">${item.size}</span>
-                            <select onchange="quickUpdateKaosSize('${item.id}', this.value)" title="Ubah Ukuran Cepat" class="text-[11px] font-semibold px-1.5 py-1 rounded-md border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white outline-none cursor-pointer">
-                                <option value="${item.size}" selected>Ubah ▼</option>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold border border-rose-200 text-xs min-w-[38px]"><i class="fa-solid fa-circle-xmark text-rose-500"></i> Tidak Ikut</span>
+                            <select onchange="quickUpdateKaosSize('${item.id}', this.value)" title="Ubah Ukuran / Status Cepat" class="text-[11px] font-semibold px-1.5 py-1 rounded-md border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white outline-none cursor-pointer">
+                                <option value="Tidak Ikut" selected>Ubah ▼</option>
+                                <option value="">⏳ Belum Diisi</option>
                                 <option value="S">S</option>
                                 <option value="M">M</option>
                                 <option value="L">L</option>
                                 <option value="XL">XL</option>
                                 <option value="XXL">XXL</option>
                                 <option value="XXXL">XXXL</option>
-                                <option value="">(Kosongkan)</option>
+                            </select>
+                        </div>
+                    `;
+                } else if (s && validKaosSizes.includes(s)) {
+                    sizeHTML = `
+                        <div class="flex items-center justify-center gap-1.5">
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-black border border-indigo-200 text-xs min-w-[38px]">${s}</span>
+                            <select onchange="quickUpdateKaosSize('${item.id}', this.value)" title="Ubah Ukuran Cepat" class="text-[11px] font-semibold px-1.5 py-1 rounded-md border border-slate-200 bg-slate-50 text-slate-600 hover:bg-white outline-none cursor-pointer">
+                                <option value="${s}" selected>Ubah ▼</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="XXL">XXL</option>
+                                <option value="XXXL">XXXL</option>
+                                <option value="Tidak Ikut">❌ Tidak Ikut</option>
+                                <option value="">⏳ Belum Diisi</option>
                             </select>
                         </div>
                     `;
                 } else {
                     sizeHTML = `
                         <select onchange="quickUpdateKaosSize('${item.id}', this.value)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-xs">
-                            <option value="" selected>⏳ Pilih Ukuran</option>
+                            <option value="" selected>⏳ Belum Diisi</option>
                             <option value="S">S</option>
                             <option value="M">M</option>
                             <option value="L">L</option>
                             <option value="XL">XL</option>
                             <option value="XXL">XXL</option>
                             <option value="XXXL">XXXL</option>
+                            <option value="Tidak Ikut" class="text-rose-600 font-bold">❌ Tidak Ikut</option>
                         </select>
                     `;
                 }
@@ -2840,6 +3214,7 @@
                 }
             });
 
+            let tidakIkutText = tidakIkutCount > 0 ? ` | <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200 text-xs font-bold"><i class="fa-solid fa-circle-xmark mr-1 text-rose-500"></i>Tidak Ikut: <b>${tidakIkutCount}</b> Siswa</span>` : '';
             let unassignedText = unassigned > 0 ? ` | <span class="text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 text-xs">Belum Diisi: <b>${unassigned}</b> Siswa</span>` : '';
 
             tfoot.innerHTML = `
@@ -2852,6 +3227,7 @@
                         XL: <b>${counts.XL}</b> | 
                         XXL: <b>${counts.XXL}</b> | 
                         XXXL: <b>${counts.XXXL}</b>
+                        ${tidakIkutText}
                         ${unassignedText}
                     </td>
                 </tr>
@@ -2863,12 +3239,16 @@
             
             let counts = { S: 0, M: 0, L: 0, XL: 0, XXL: 0, XXXL: 0 };
             let grandTotal = 0;
+            let grandTidakIkut = 0;
             let grandUnassigned = 0;
 
             kaosData.forEach(item => {
-                if (item.size && counts[item.size] !== undefined) {
-                    counts[item.size]++;
+                const s = item.size ? item.size.trim() : '';
+                if (s && counts[s] !== undefined) {
+                    counts[s]++;
                     grandTotal++;
+                } else if (s === 'Tidak Ikut' || s.toUpperCase() === 'TIDAK IKUT') {
+                    grandTidakIkut++;
                 } else {
                     grandUnassigned++;
                 }
@@ -2891,9 +3271,14 @@
                             <span class="block text-[10px] uppercase tracking-wider text-indigo-100 font-bold">Sudah Ukuran</span>
                             <span class="text-lg font-black text-white">${grandTotal}</span>
                         </div>
+                        ${grandTidakIkut > 0 ? `
+                        <div class="bg-rose-500/30 px-3.5 py-2 rounded-xl border border-rose-400/40">
+                            <span class="block text-[10px] uppercase tracking-wider text-rose-200 font-bold">Tidak Ikut</span>
+                            <span class="text-lg font-black text-rose-300">${grandTidakIkut}</span>
+                        </div>` : ''}
                         ${grandUnassigned > 0 ? `
                         <div class="bg-amber-500/30 px-3.5 py-2 rounded-xl border border-amber-400/40">
-                            <span class="block text-[10px] uppercase tracking-wider text-amber-200 font-bold">Belum Ukuran</span>
+                            <span class="block text-[10px] uppercase tracking-wider text-amber-200 font-bold">Belum Diisi</span>
                             <span class="text-lg font-black text-amber-300">${grandUnassigned}</span>
                         </div>` : ''}
                     </div>
@@ -2910,7 +3295,7 @@
                 </div>
                 
                 <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
-                    <table class="w-full text-left border-collapse min-w-[650px]">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
                         <thead>
                             <tr class="bg-slate-900 text-white border-b border-slate-800 text-xs uppercase tracking-wider">
                                 <th class="py-3.5 px-4 font-bold w-24">Kelas</th>
@@ -2920,6 +3305,7 @@
                                 <th class="py-3.5 px-4 font-bold text-center">XL</th>
                                 <th class="py-3.5 px-4 font-bold text-center">XXL</th>
                                 <th class="py-3.5 px-4 font-bold text-center">XXXL</th>
+                                <th class="py-3.5 px-4 font-bold text-center text-rose-300">Tidak Ikut</th>
                                 <th class="py-3.5 px-4 font-bold text-center text-amber-300">Belum Diisi</th>
                                 <th class="py-3.5 px-4 font-bold text-center bg-slate-950">Total Siswa</th>
                             </tr>
@@ -2928,9 +3314,12 @@
                             ${kaosClasses.map(cls => {
                                 const clsData = kaosData.filter(d => d.className === cls);
                                 let c = { S: 0, M: 0, L: 0, XL: 0, XXL: 0, XXXL: 0 };
+                                let ti = 0;
                                 let un = 0;
                                 clsData.forEach(item => { 
-                                    if(item.size && c[item.size] !== undefined) c[item.size]++; 
+                                    const s = item.size ? item.size.trim() : '';
+                                    if(s && c[s] !== undefined) c[s]++; 
+                                    else if(s === 'Tidak Ikut' || s.toUpperCase() === 'TIDAK IKUT') ti++;
                                     else un++;
                                 });
                                 const rowTotal = clsData.length;
@@ -2944,12 +3333,27 @@
                                         <td class="py-3 px-4 text-center font-semibold text-xs">${c.XL > 0 ? c.XL : '<span class="text-slate-300">-</span>'}</td>
                                         <td class="py-3 px-4 text-center font-semibold text-xs">${c.XXL > 0 ? c.XXL : '<span class="text-slate-300">-</span>'}</td>
                                         <td class="py-3 px-4 text-center font-semibold text-xs">${c.XXXL > 0 ? c.XXXL : '<span class="text-slate-300">-</span>'}</td>
+                                        <td class="py-3 px-4 text-center font-bold text-xs ${ti > 0 ? 'text-rose-600 bg-rose-50/50' : 'text-slate-300'}">${ti > 0 ? ti : '-'}</td>
                                         <td class="py-3 px-4 text-center font-bold text-xs ${un > 0 ? 'text-amber-600 bg-amber-50/50' : 'text-slate-300'}">${un > 0 ? un : '-'}</td>
                                         <td class="py-3 px-4 text-center font-black text-indigo-700 bg-indigo-50/40 border-l border-slate-100">${rowTotal}</td>
                                     </tr>
                                 `;
                             }).join('')}
                         </tbody>
+                        <tfoot class="bg-slate-900 text-white font-bold border-t-2 border-slate-700 text-xs">
+                            <tr>
+                                <td class="py-3.5 px-4 uppercase tracking-wider font-extrabold text-slate-200">TOTAL SEMUA:</td>
+                                <td class="py-3.5 px-4 text-center text-indigo-200 font-extrabold">${counts.S}</td>
+                                <td class="py-3.5 px-4 text-center text-indigo-200 font-extrabold">${counts.M}</td>
+                                <td class="py-3.5 px-4 text-center text-indigo-200 font-extrabold">${counts.L}</td>
+                                <td class="py-3.5 px-4 text-center text-indigo-200 font-extrabold">${counts.XL}</td>
+                                <td class="py-3.5 px-4 text-center text-indigo-200 font-extrabold">${counts.XXL}</td>
+                                <td class="py-3.5 px-4 text-center text-indigo-200 font-extrabold">${counts.XXXL}</td>
+                                <td class="py-3.5 px-4 text-center text-rose-400 font-black text-sm">${grandTidakIkut}</td>
+                                <td class="py-3.5 px-4 text-center text-amber-400 font-black text-sm">${grandUnassigned}</td>
+                                <td class="py-3.5 px-4 text-center text-emerald-400 font-black text-sm bg-slate-950">${kaosData.length}</td>
+                            </tr>
+                        </tfoot>
                     </table>
                 </div>
             `;
@@ -3022,7 +3426,7 @@
             }
 
             saveKaosToLocalStorage();
-            if (!size || size === '') {
+            if (size === 'Tidak Ikut') {
                 syncSiswaTidakIkutEnforcement();
             }
             renderKaosTable();
@@ -3084,10 +3488,16 @@
 
         function isSiswaTidakIkut(item) {
             if (!item) return false;
-            if (!item.size || item.size.trim() === '' || item.size.trim() === '-' || item.size.trim().toUpperCase() === 'TIDAK IKUT') {
+            const s = (item.size || '').trim().toUpperCase();
+            // Siswa yang belum pilih ukuran kaos BISA IKUT (bukan berstatus tidak ikut)
+            if (!s || s === '' || s === '-') {
+                return false;
+            }
+            // Siswa yang status ukurannya eksplisit "Tidak Ikut" -> SUDAH PASTI TIDAK IKUT
+            if (s === 'TIDAK IKUT' || s.includes('TIDAK IKUT') || s === 'TIDAK') {
                 return true;
             }
-            return !validKaosSizes.includes(item.size.trim().toUpperCase());
+            return false;
         }
 
         function getSiswaTidakIkutList() {
@@ -3149,11 +3559,29 @@
                 saveHotelToLocalStorage();
             }
 
+            // 3. Otomatis hapus nama siswa tidak ikut dari daftar tunggu siswaBelumBis
+            if (Array.isArray(siswaBelumBis)) {
+                const initialBelumLen = siswaBelumBis.length;
+                siswaBelumBis = siswaBelumBis.filter(b => {
+                    const norm = (b.name || '').trim().toLowerCase();
+                    return !(norm && tidakIkutNames.has(norm));
+                });
+                if (siswaBelumBis.length !== initialBelumLen) {
+                    changed = true;
+                    if (typeof saveSiswaBelumBisToLocalStorage === 'function') {
+                        saveSiswaBelumBisToLocalStorage();
+                    }
+                }
+            }
+
             if (changed) {
                 renderBusLayout();
                 renderTable();
                 renderHotelRooms();
                 renderRekapBus();
+                if (typeof renderKursiBelumDapatTable === 'function') {
+                    renderKursiBelumDapatTable();
+                }
                 if (!silent) {
                     showToast(`Sinkronisasi: ${removedBusCount} siswa tidak ikut otomatis dihapus dari bus & ${removedHotelCount} dari kamar hotel.`, 'warning');
                 }
@@ -3385,9 +3813,13 @@
         }
 
         // ============================================================
-        // CSV EXPORT SYSTEM (Universal with UTF-8 BOM)
+        // SISTEM EKSPOR DOKUMEN (EXCEL .XLSX & CSV UNIVERSAL DENGAN KOLOM RAPI)
         // ============================================================
         function downloadCSV(filename, csvContent) {
+            // Gunakan UTF-8 BOM (\uFEFF) dengan pemisah titik koma (;)
+            // agar Microsoft Excel otomatis memetakan data langsung ke kolom masing-masing
+            // (NO di kolom A, NAMA SISWA di kolom B, L/P di kolom C, KELAS di kolom D, STATUS di kolom E, dst.)
+            // dan tidak menumpuk menjadi satu baris/kolom teks.
             const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -3399,75 +3831,247 @@
             URL.revokeObjectURL(url);
         }
 
-        function exportDenahCSV() {
-            let csv = "No Kursi,Nama Siswa,Status Lunas,Kelas,L/P\n";
+        // --- 1. EKSPOR DENAH KURSI BUS (EXCEL & CSV) ---
+        function exportDenahExcel() {
+            if (typeof XLSX === 'undefined') {
+                showToast("Pustaka SheetJS belum siap, beralih ke CSV...", "warning");
+                exportDenahCSV();
+                return;
+            }
+            const wb = XLSX.utils.book_new();
+            const aoa = [
+                ["NO KURSI", "NAMA SISWA", "L/P", "KELAS", "STATUS LUNAS"]
+            ];
             for (let i = 1; i <= totalSeats; i++) {
                 const p = getParticipantBySeat(i);
-                const name = p ? escapeCSV(p.name) : "KOSONG";
-                const lunas = p && p.paidDate ? `Lunas (${p.paidDate})` : "Belum";
-                const kelas = p ? escapeCSV(p.class || '-') : "-";
+                const name = p ? p.name : "KOSONG";
                 const lp = p ? (p.gender || '-') : "-";
-                csv += `${i},${name},${lunas},${kelas},${lp}\n`;
+                const kelas = p ? (p.class || '-') : "-";
+                const lunas = p && p.paidDate ? `Lunas (${p.paidDate})` : (p ? "Belum Lunas" : "-");
+                aoa.push([i, name, lp, kelas, lunas]);
+            }
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = [{ wch: 12 }, { wch: 32 }, { wch: 8 }, { wch: 12 }, { wch: 22 }];
+            XLSX.utils.book_append_sheet(wb, ws, `Denah BIS ${currentBus}`);
+            XLSX.writeFile(wb, `Denah_Kursi_BIS_${currentBus}.xlsx`);
+            showToast(`File Excel denah kursi BIS ${currentBus} berhasil diunduh.`, "success");
+        }
+
+        function exportDenahCSV() {
+            let csv = "NO KURSI;NAMA SISWA;L/P;KELAS;STATUS LUNAS\n";
+            for (let i = 1; i <= totalSeats; i++) {
+                const p = getParticipantBySeat(i);
+                const name = p ? p.name : "KOSONG";
+                const lp = p ? (p.gender || '-') : "-";
+                const kelas = p ? (p.class || '-') : "-";
+                const lunas = p && p.paidDate ? `Lunas (${p.paidDate})` : (p ? "Belum Lunas" : "-");
+                csv += `${i};${escapeCSV(name)};${escapeCSV(lp)};${escapeCSV(kelas)};${escapeCSV(lunas)}\n`;
             }
             downloadCSV(`Denah_Kursi_BIS_${currentBus}.csv`, csv);
-            showToast("File denah kursi berhasil diunduh.", "success");
+            showToast("File denah kursi CSV berhasil diunduh.", "success");
+        }
+
+        // --- 2. EKSPOR DAFTAR SISWA PER BUS (EXCEL & CSV) ---
+        function exportDaftarExcel() {
+            if (typeof XLSX === 'undefined') {
+                showToast("Pustaka SheetJS belum siap, beralih ke CSV...", "warning");
+                exportDaftarCSV();
+                return;
+            }
+            const wb = XLSX.utils.book_new();
+            const aoa = [
+                ["NO", "NAMA SISWA", "L/P", "KELAS", "STATUS LUNAS", "KURSI"]
+            ];
+            const busParticipants = participants.filter(p => Number(p.busId) === currentBus);
+            busParticipants.forEach((p, idx) => {
+                const lunas = p.paidDate ? `Lunas (${p.paidDate})` : "Belum Lunas";
+                const seat = p.seat ? `Kursi #${p.seat}` : "Blm ada";
+                aoa.push([
+                    idx + 1,
+                    p.name || '',
+                    p.gender || '-',
+                    p.class || '-',
+                    lunas,
+                    seat
+                ]);
+            });
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = [{ wch: 6 }, { wch: 32 }, { wch: 8 }, { wch: 12 }, { wch: 22 }, { wch: 16 }];
+            XLSX.utils.book_append_sheet(wb, ws, `Siswa BIS ${currentBus}`);
+            XLSX.writeFile(wb, `Daftar_Siswa_BIS_${currentBus}.xlsx`);
+            showToast(`File Excel Siswa BIS ${currentBus} berhasil diunduh.`, "success");
         }
 
         function exportDaftarCSV() {
-            let csv = "No,Nama Siswa,L/P,Kelas,Status Lunas,Nomor Kursi\n";
-            const busParticipants = participants.filter(p => p.busId === currentBus);
+            let csv = "NO;NAMA SISWA;L/P;KELAS;STATUS LUNAS;KURSI\n";
+            const busParticipants = participants.filter(p => Number(p.busId) === currentBus);
             busParticipants.forEach((p, idx) => {
                 const lunas = p.paidDate ? `Lunas (${p.paidDate})` : "Belum Lunas";
-                csv += `${idx + 1},${escapeCSV(p.name)},${p.gender || '-'},${escapeCSV(p.class || '-')},${lunas},${p.seat || '-'}\n`;
+                const seat = p.seat ? `Kursi #${p.seat}` : "Blm ada";
+                csv += `${idx + 1};${escapeCSV(p.name)};${escapeCSV(p.gender || '-')};${escapeCSV(p.class || '-')};${escapeCSV(lunas)};${escapeCSV(seat)}\n`;
             });
             downloadCSV(`Daftar_Siswa_BIS_${currentBus}.csv`, csv);
-            showToast("File daftar siswa berhasil diunduh.", "success");
+            showToast("File daftar siswa CSV berhasil diunduh.", "success");
+        }
+
+        // --- 3. EKSPOR KAMAR HOTEL (EXCEL & CSV) ---
+        function exportKamarExcel() {
+            if (typeof XLSX === 'undefined') {
+                showToast("Pustaka SheetJS belum siap, beralih ke CSV...", "warning");
+                exportKamarCSV();
+                return;
+            }
+            const wb = XLSX.utils.book_new();
+            const aoa = [
+                ["NO", "NO KAMAR", "NAMA SISWA", "L/P", "KELAS", "ARMADA BIS"]
+            ];
+            const busHotel = hotelRooms.filter(h => Number(h.busId) === currentBus);
+            busHotel.forEach((h, idx) => {
+                aoa.push([
+                    idx + 1,
+                    h.roomNo || '-',
+                    h.name || '',
+                    h.gender || '-',
+                    h.class || '-',
+                    `BIS ${currentBus}`
+                ]);
+            });
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 32 }, { wch: 8 }, { wch: 12 }, { wch: 14 }];
+            XLSX.utils.book_append_sheet(wb, ws, `Kamar BIS ${currentBus}`);
+            XLSX.writeFile(wb, `Kamar_Hotel_BIS_${currentBus}.xlsx`);
+            showToast(`File Excel kamar hotel BIS ${currentBus} berhasil diunduh.`, "success");
         }
 
         function exportKamarCSV() {
-            let csv = "No Kamar,Nama Siswa,L/P,Kelas\n";
-            const busHotel = hotelRooms.filter(h => h.busId === currentBus);
-            busHotel.forEach(h => {
-                csv += `${escapeCSV(h.roomNo)},${escapeCSV(h.name)},${h.gender || '-'},${escapeCSV(h.class || '-')}\n`;
+            let csv = "NO;NO KAMAR;NAMA SISWA;L/P;KELAS;ARMADA BIS\n";
+            const busHotel = hotelRooms.filter(h => Number(h.busId) === currentBus);
+            busHotel.forEach((h, idx) => {
+                csv += `${idx + 1};${escapeCSV(h.roomNo || '-')};${escapeCSV(h.name)};${escapeCSV(h.gender || '-')};${escapeCSV(h.class || '-')};${escapeCSV(`BIS ${currentBus}`)}\n`;
             });
             downloadCSV(`Kamar_Hotel_BIS_${currentBus}.csv`, csv);
-            showToast("File kamar hotel berhasil diunduh.", "success");
+            showToast("File kamar hotel CSV berhasil diunduh.", "success");
         }
 
-        function exportRekapBusCSV() {
-            let csv = "Kelas / Asal,Jumlah Siswa Valid (Lunas & Berkursi)\n";
-            const validParticipants = participants.filter(p => p.busId === currentBus && p.seat && p.paidDate);
+        // --- 4. EKSPOR REKAP BUS (EXCEL & CSV) ---
+        function exportRekapBusExcel() {
+            if (typeof XLSX === 'undefined') {
+                showToast("Pustaka SheetJS belum siap, beralih ke CSV...", "warning");
+                exportRekapBusCSV();
+                return;
+            }
+            const wb = XLSX.utils.book_new();
+            const aoa = [
+                ["NO", "KELAS / ASAL", "JUMLAH SISWA VALID"]
+            ];
+            const validParticipants = participants.filter(p => Number(p.busId) === currentBus && p.seat && p.paidDate);
             const grouped = validParticipants.reduce((acc, p) => {
                 const cls = p.class || 'Tanpa Kelas';
                 acc[cls] = (acc[cls] || 0) + 1;
                 return acc;
             }, {});
             let total = 0;
+            let idx = 1;
             for (const [cls, count] of Object.entries(grouped).sort((a, b) => a[0].localeCompare(b[0]))) {
                 total += count;
-                csv += `${escapeCSV(cls)},${count}\n`;
+                aoa.push([idx++, cls, count]);
             }
-            csv += `TOTAL VALID,${total}\n`;
-            downloadCSV(`Rekap_Valid_BIS_${currentBus}.csv`, csv);
-            showToast("File rekap berhasil diunduh.", "success");
+            aoa.push(["-", "TOTAL VALID", total]);
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = [{ wch: 6 }, { wch: 22 }, { wch: 35 }];
+            XLSX.utils.book_append_sheet(wb, ws, `Rekap BIS ${currentBus}`);
+            XLSX.writeFile(wb, `Rekap_Valid_BIS_${currentBus}.xlsx`);
+            showToast(`File Excel rekap BIS ${currentBus} berhasil diunduh.`, "success");
         }
 
-        function exportRekapGlobalCSV() {
-            let csv = "Armada,Total Terdaftar,Total Valid (Lunas+Kursi),Rincian Kelas\n";
+        function exportRekapBusCSV() {
+            let csv = "NO;KELAS / ASAL;JUMLAH SISWA VALID\n";
+            const validParticipants = participants.filter(p => Number(p.busId) === currentBus && p.seat && p.paidDate);
+            const grouped = validParticipants.reduce((acc, p) => {
+                const cls = p.class || 'Tanpa Kelas';
+                acc[cls] = (acc[cls] || 0) + 1;
+                return acc;
+            }, {});
+            let total = 0;
+            let idx = 1;
+            for (const [cls, count] of Object.entries(grouped).sort((a, b) => a[0].localeCompare(b[0]))) {
+                total += count;
+                csv += `${idx++};${escapeCSV(cls)};${count}\n`;
+            }
+            csv += `-;TOTAL VALID;${total}\n`;
+            downloadCSV(`Rekap_Valid_BIS_${currentBus}.csv`, csv);
+            showToast("File rekap CSV berhasil diunduh.", "success");
+        }
+
+        // --- 5. EKSPOR REKAP GLOBAL SEMUA ARMADA (EXCEL & CSV) ---
+        function exportRekapGlobalExcel() {
+            if (typeof XLSX === 'undefined') {
+                showToast("Pustaka SheetJS belum siap, beralih ke CSV...", "warning");
+                exportRekapGlobalCSV();
+                return;
+            }
+            const wb = XLSX.utils.book_new();
+            const aoa = [
+                ["NO", "ARMADA", "TOTAL TERDAFTAR", "VALID (LUNAS + KURSI)", "SISA KURSI KOSONG", "RINCIAN PER KELAS"]
+            ];
+            let grandTotal = 0;
+            let grandValid = 0;
+            let grandEmpty = 0;
             for (let i = 1; i <= totalBuses; i++) {
-                const busData = participants.filter(p => p.busId === i);
+                const busData = participants.filter(p => Number(p.busId) === i);
                 const totalBus = busData.length;
                 const validCount = busData.filter(p => p.seat && p.paidDate).length;
+                const emptyCount = getEmptySeatsForBus(i).length;
+                grandTotal += totalBus;
+                grandValid += validCount;
+                grandEmpty += emptyCount;
                 const grouped = busData.reduce((acc, p) => {
                     const cls = p.class || 'Tanpa Kelas';
                     acc[cls] = (acc[cls] || 0) + 1;
                     return acc;
                 }, {});
                 const details = Object.entries(grouped).map(([cls, count]) => `${cls}: ${count}`).join('; ');
-                csv += `BIS ${i},${totalBus},${validCount},${escapeCSV(details)}\n`;
+                aoa.push([
+                    i,
+                    `BIS ${i}`,
+                    totalBus,
+                    validCount,
+                    emptyCount,
+                    details || '-'
+                ]);
             }
+            aoa.push(["-", "TOTAL KESELURUHAN", grandTotal, grandValid, grandEmpty, "-"]);
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 18 }, { wch: 24 }, { wch: 20 }, { wch: 50 }];
+            XLSX.utils.book_append_sheet(wb, ws, "Rekap Global");
+            XLSX.writeFile(wb, "Rekap_Global_Semua_Armada.xlsx");
+            showToast("File Excel rekap global berhasil diunduh.", "success");
+        }
+
+        function exportRekapGlobalCSV() {
+            let csv = "NO;ARMADA;TOTAL TERDAFTAR;VALID (LUNAS + KURSI);SISA KURSI KOSONG;RINCIAN PER KELAS\n";
+            let grandTotal = 0;
+            let grandValid = 0;
+            let grandEmpty = 0;
+            for (let i = 1; i <= totalBuses; i++) {
+                const busData = participants.filter(p => Number(p.busId) === i);
+                const totalBus = busData.length;
+                const validCount = busData.filter(p => p.seat && p.paidDate).length;
+                const emptyCount = getEmptySeatsForBus(i).length;
+                grandTotal += totalBus;
+                grandValid += validCount;
+                grandEmpty += emptyCount;
+                const grouped = busData.reduce((acc, p) => {
+                    const cls = p.class || 'Tanpa Kelas';
+                    acc[cls] = (acc[cls] || 0) + 1;
+                    return acc;
+                }, {});
+                const details = Object.entries(grouped).map(([cls, count]) => `${cls}: ${count}`).join('; ');
+                csv += `${i};BIS ${i};${totalBus};${validCount};${emptyCount};${escapeCSV(details)}\n`;
+            }
+            csv += `-;TOTAL KESELURUHAN;${grandTotal};${grandValid};${grandEmpty};-\n`;
             downloadCSV(`Rekap_Global_Semua_Armada.csv`, csv);
-            showToast("File rekap global berhasil diunduh.", "success");
+            showToast("File rekap global CSV berhasil diunduh.", "success");
         }
 
         function exportKaosExcel(targetClass) {
@@ -3551,13 +4155,13 @@
         function exportKaosCSV(targetClass) {
             const cls = targetClass || currentKaosClass;
             if (cls === 'REKAP') {
-                let csv = "No,Nama Siswa,L/P,Kelas,Ukuran Kaos\n";
+                let csv = "NO;NAMA SISWA;L/P;KELAS;UKURAN KAOS\n";
                 let globalIdx = 1;
                 kaosClasses.forEach(c => {
                     const list = kaosData.filter(item => item.className === c);
                     list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
                     list.forEach(item => {
-                        csv += `${globalIdx++},${escapeCSV(item.name)},${escapeCSV(item.gender || '-')},${escapeCSV(item.className || c)},${escapeCSV(item.size || 'Belum Diisi')}\n`;
+                        csv += `${globalIdx++};${escapeCSV(item.name)};${escapeCSV(item.gender || '-')};${escapeCSV(item.className || c)};${escapeCSV(item.size || 'Belum Diisi')}\n`;
                     });
                 });
                 downloadCSV(`Data_Kaos_Semua_Kelas_8A_8J.csv`, csv);
@@ -3565,9 +4169,9 @@
             } else {
                 const list = kaosData.filter(item => item.className === cls);
                 list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-                let csv = "No,Nama Siswa,L/P,Kelas,Ukuran Kaos\n";
+                let csv = "NO;NAMA SISWA;L/P;KELAS;UKURAN KAOS\n";
                 list.forEach((item, idx) => {
-                    csv += `${idx + 1},${escapeCSV(item.name)},${escapeCSV(item.gender || '-')},${escapeCSV(item.className || cls)},${escapeCSV(item.size || 'Belum Diisi')}\n`;
+                    csv += `${idx + 1};${escapeCSV(item.name)};${escapeCSV(item.gender || '-')};${escapeCSV(item.className || cls)};${escapeCSV(item.size || 'Belum Diisi')}\n`;
                 });
                 downloadCSV(`Data_Kaos_Kelas_${cls}.csv`, csv);
                 showToast(`File CSV Kelas ${cls} berhasil diunduh.`, "success");
@@ -3596,11 +4200,11 @@
                     item.name || '',
                     item.gender || '-',
                     item.className || '-',
-                    'Tidak Pesan Kaos / Belum Ada Ukuran (Tidak Ikut Outing)'
+                    item.catatan || 'Tercatat Tidak Ikut Outing Class'
                 ]);
             });
             const ws = XLSX.utils.aoa_to_sheet(aoa);
-            ws['!cols'] = [{ wch: 6 }, { wch: 32 }, { wch: 8 }, { wch: 10 }, { wch: 40 }];
+            ws['!cols'] = [{ wch: 6 }, { wch: 32 }, { wch: 8 }, { wch: 10 }, { wch: 35 }];
             const sheetName = (currentTidakIkutClass === 'ALL') ? "Semua Tidak Ikut" : `Kelas ${currentTidakIkutClass}`;
             XLSX.utils.book_append_sheet(wb, ws, sheetName);
 
@@ -3618,11 +4222,11 @@
                                 item.name || '',
                                 item.gender || '-',
                                 item.className || c,
-                                'Tidak Pesan Kaos / Belum Ada Ukuran (Tidak Ikut Outing)'
+                                item.catatan || 'Tercatat Tidak Ikut Outing Class'
                             ]);
                         });
                         const wsC = XLSX.utils.aoa_to_sheet(classAoa);
-                        wsC['!cols'] = [{ wch: 6 }, { wch: 32 }, { wch: 8 }, { wch: 10 }, { wch: 40 }];
+                        wsC['!cols'] = [{ wch: 6 }, { wch: 32 }, { wch: 8 }, { wch: 10 }, { wch: 35 }];
                         XLSX.utils.book_append_sheet(wb, wsC, `Kelas ${c}`);
                     }
                 });
@@ -3641,15 +4245,821 @@
                 ? list
                 : list.filter(item => item.className === currentTidakIkutClass);
 
-            let csv = "No,Nama Siswa,L/P,Kelas,Keterangan\n";
+            let csv = "NO;NAMA SISWA;L/P;KELAS;KETERANGAN\n";
             filtered.forEach((item, idx) => {
-                csv += `${idx + 1},${escapeCSV(item.name)},${escapeCSV(item.gender || '-')},${escapeCSV(item.className || '-')},${escapeCSV('Tidak Pesan Kaos / Belum Ada Ukuran (Tidak Ikut Outing)')}\n`;
+                csv += `${idx + 1};${escapeCSV(item.name)};${escapeCSV(item.gender || '-')};${escapeCSV(item.className || '-')};${escapeCSV(item.catatan || 'Tercatat Tidak Ikut Outing Class')}\n`;
             });
             const fname = (currentTidakIkutClass === 'ALL') 
                 ? 'Daftar_Siswa_Tidak_Ikut_8A_8J.csv' 
                 : `Daftar_Siswa_Tidak_Ikut_Kelas_${currentTidakIkutClass}.csv`;
             downloadCSV(fname, csv);
             showToast("File CSV Siswa Tidak Ikut berhasil diunduh.", "success");
+        }
+
+        // ============================================================
+        // FITUR BELUM DAPAT BIS: SISWA BELUM DAPAT ARMADA BIS / KURSI
+        // ============================================================
+        function saveSiswaBelumBisToLocalStorage() {
+            try {
+                localStorage.setItem('siswaBelumBisDataV1', JSON.stringify(siswaBelumBis));
+            } catch (e) {
+                console.error("Gagal menyimpan data siswa belum masuk BIS:", e);
+                showToast("Gagal menyimpan data! Penyimpanan penuh.", "error");
+            }
+            broadcastMultiPCSync("Data Siswa Belum Masuk BIS");
+        }
+
+        function getEmptySeatsForBus(busId) {
+            const bId = Number(busId);
+            const occupiedSeats = new Set(participants.filter(p => Number(p.busId) === bId && p.seat).map(p => Number(p.seat)));
+            const empty = [];
+            for (let i = 1; i <= totalSeats; i++) {
+                if (!occupiedSeats.has(i)) {
+                    empty.push(i);
+                }
+            }
+            return empty;
+        }
+
+        function getAllEmptySeatsCount() {
+            let count = 0;
+            for (let b = 1; b <= totalBuses; b++) {
+                count += getEmptySeatsForBus(b).length;
+            }
+            return count;
+        }
+
+        // Mengambil daftar seluruh siswa yang belum mendapatkan kursi BIS:
+        // Sumber: Siswa dari Data Kaos (yang bukan "Tidak Ikut") + Siswa dari Tambah Sendiri (siswaBelumBis)
+        // Syarat: Belum masuk di daftar kursi armada BIS manapun (BIS 1-7).
+        function getAllSiswaBelumDapatBis() {
+            const assignedBusNames = new Set();
+            if (Array.isArray(participants)) {
+                participants.forEach(p => {
+                    const bId = Number(p.busId);
+                    if (bId >= 1 && bId <= totalBuses) {
+                        const norm = (p.name || '').trim().toLowerCase();
+                        if (norm) assignedBusNames.add(norm);
+                    }
+                });
+            }
+
+            const tidakIkutNames = new Set();
+            const tidakIkutList = (typeof getSiswaTidakIkutList === 'function') ? getSiswaTidakIkutList() : [];
+            tidakIkutList.forEach(t => {
+                const norm = (t.name || '').trim().toLowerCase();
+                if (norm) tidakIkutNames.add(norm);
+            });
+
+            const list = [];
+            const seenNames = new Map(); // normName -> index in list
+
+            // 1. Ambil dari data Kaos (siswa yang aktif, termasuk yang belum pilih ukuran kaos tapi bisa ikut)
+            if (Array.isArray(kaosData)) {
+                kaosData.forEach(k => {
+                    if (isSiswaTidakIkut(k)) return; // Siswa yang sudah pasti Tidak Ikut tidak dimasukkan
+                    const norm = (k.name || '').trim().toLowerCase();
+                    if (!norm) return;
+                    if (assignedBusNames.has(norm)) return; // Siswa sudah masuk armada BIS 1-7
+
+                    const rawSize = (k.size || '').trim().toUpperCase();
+                    const hasSize = validKaosSizes.includes(rawSize);
+
+                    const studentObj = {
+                        id: k.id || generateId(),
+                        name: k.name.trim(),
+                        gender: k.gender || '',
+                        class: k.className || '',
+                        size: hasSize ? rawSize : '',
+                        hasSize: hasSize,
+                        targetBus: null,
+                        source: 'kaos',
+                        rawKaosId: k.id
+                    };
+
+                    seenNames.set(norm, list.length);
+                    list.push(studentObj);
+                });
+            }
+
+            // 2. Gabungkan dengan data input manual / excel (siswaBelumBis)
+            if (Array.isArray(siswaBelumBis)) {
+                siswaBelumBis.forEach(b => {
+                    const norm = (b.name || '').trim().toLowerCase();
+                    if (!norm) return;
+                    if (tidakIkutNames.has(norm)) return; // Siswa tidak ikut tidak boleh tampil
+                    if (assignedBusNames.has(norm)) return; // Sudah dialokasikan ke BIS
+
+                    if (seenNames.has(norm)) {
+                        // Siswa sudah tercatat dari Data Kaos: satukan atribut tambahan (rencana BIS / ID)
+                        const existing = list[seenNames.get(norm)];
+                        if (b.targetBus) existing.targetBus = Number(b.targetBus);
+                        if (!existing.gender && b.gender) existing.gender = b.gender;
+                        if (!existing.class && b.class) existing.class = b.class;
+                        existing.rawBelumBisId = b.id;
+                    } else {
+                        // Siswa baru manual yang belum ada di kaos
+                        list.push({
+                            id: b.id || generateId(),
+                            name: b.name.trim(),
+                            gender: b.gender || '',
+                            class: b.class || '8A',
+                            size: '',
+                            hasSize: false,
+                            targetBus: b.targetBus ? Number(b.targetBus) : null,
+                            source: 'manual',
+                            rawBelumBisId: b.id
+                        });
+                        seenNames.set(norm, list.length - 1);
+                    }
+                });
+            }
+
+            // Urutkan berdasarkan Kelas (8A..8J) kemudian Nama Siswa
+            list.sort((a, b) => {
+                const idxA = kaosClasses.indexOf(a.class);
+                const idxB = kaosClasses.indexOf(b.class);
+                if (idxA !== idxB) {
+                    if (idxA === -1) return 1;
+                    if (idxB === -1) return -1;
+                    return idxA - idxB;
+                }
+                return (a.name || '').localeCompare(b.name || '');
+            });
+
+            return list;
+        }
+
+        // Alias fungsi agar kompatibel
+        function getAllSiswaBelumDapatKursi() {
+            return getAllSiswaBelumDapatBis();
+        }
+
+        // --- MODAL TAMBAH & EDIT SISWA BELUM MASUK BIS ---
+        function openTambahKursiModal(id = null) {
+            const form = document.getElementById('form-tambah-kursi');
+            if (form) form.reset();
+            document.getElementById('kursi-input-id').value = '';
+
+            const titleEl = document.getElementById('kursi-modal-title');
+
+            if (id) {
+                const allList = getAllSiswaBelumDapatBis();
+                const item = allList.find(s => s.id === id || s.rawBelumBisId === id || (s.name && s.name.toLowerCase() === String(id).toLowerCase()));
+                if (item) {
+                    if (titleEl) {
+                        titleEl.innerHTML = `
+                            <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm border border-purple-200">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </span>
+                            Edit Siswa Belum Masuk BIS
+                        `;
+                    }
+                    document.getElementById('kursi-input-id').value = item.id;
+                    document.getElementById('kursi-input-name').value = item.name || '';
+                    document.getElementById('kursi-input-gender').value = item.gender || '';
+                    document.getElementById('kursi-input-class').value = item.class || '8A';
+                    document.getElementById('kursi-input-target-bus').value = item.targetBus ? String(item.targetBus) : '';
+                }
+            } else {
+                if (titleEl) {
+                    titleEl.innerHTML = `
+                        <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm border border-purple-200">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </span>
+                        Tambah Siswa (Belum Ada BIS)
+                    `;
+                }
+            }
+
+            openModal('kursi-tambah-modal');
+        }
+
+        function saveTambahKursiSiswa() {
+            const id = document.getElementById('kursi-input-id').value;
+            const name = document.getElementById('kursi-input-name').value.trim();
+            const gender = document.getElementById('kursi-input-gender').value;
+            const kelas = document.getElementById('kursi-input-class').value;
+            const targetBusVal = document.getElementById('kursi-input-target-bus').value;
+            const targetBus = targetBusVal ? Number(targetBusVal) : null;
+
+            if (!name) {
+                showToast("Nama lengkap siswa wajib diisi!", "error");
+                return;
+            }
+
+            // Validasi apakah siswa ini terdaftar sebagai "Tidak Ikut"
+            const tidakIkutMatch = (typeof getSiswaTidakIkutList === 'function') 
+                ? getSiswaTidakIkutList().find(t => (t.name || '').trim().toLowerCase() === name.toLowerCase()) 
+                : null;
+            if (tidakIkutMatch) {
+                showToast(`Peringatan: Siswa "${escapeHTML(name)}" tercatat berstatus TIDAK IKUT!`, "error");
+                return;
+            }
+
+            const norm = name.toLowerCase();
+
+            // Simpan / update di siswaBelumBis
+            let idx = siswaBelumBis.findIndex(s => s.id === id || (s.name || '').trim().toLowerCase() === norm);
+            if (idx !== -1) {
+                siswaBelumBis[idx].name = name;
+                siswaBelumBis[idx].gender = gender;
+                siswaBelumBis[idx].class = kelas;
+                siswaBelumBis[idx].targetBus = targetBus;
+            } else {
+                siswaBelumBis.push({
+                    id: generateId(),
+                    name: name,
+                    gender: gender,
+                    class: kelas,
+                    targetBus: targetBus,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            // Sinkronkan juga ke data kaos jika ada siswa dengan nama yang sama
+            if (Array.isArray(kaosData)) {
+                const k = kaosData.find(item => (item.name || '').trim().toLowerCase() === norm);
+                if (k) {
+                    if (gender) k.gender = gender;
+                    if (kelas) k.className = kelas;
+                    saveKaosData();
+                }
+            }
+
+            saveSiswaBelumBisToLocalStorage();
+            renderBusSelector();
+            renderKursiBelumDapatTable();
+            closeModalById('kursi-tambah-modal');
+            showToast(`Data siswa "${name}" berhasil disimpan.`, "success");
+        }
+
+        function deleteSiswaBelumBis(id) {
+            const allList = getAllSiswaBelumDapatBis();
+            const item = allList.find(s => s.id === id || s.rawBelumBisId === id);
+            const studentName = item ? item.name : 'siswa ini';
+            showConfirm(
+                "Hapus Siswa dari Daftar",
+                `Yakin ingin menghapus <b>${escapeHTML(studentName)}</b> dari daftar tunggu belum masuk BIS?`,
+                () => {
+                    if (item && item.rawBelumBisId) {
+                        siswaBelumBis = siswaBelumBis.filter(s => s.id !== item.rawBelumBisId);
+                    } else {
+                        siswaBelumBis = siswaBelumBis.filter(s => s.id !== id && (s.name || '').trim().toLowerCase() !== studentName.toLowerCase());
+                    }
+                    saveSiswaBelumBisToLocalStorage();
+                    renderBusSelector();
+                    renderKursiBelumDapatTable();
+                    showToast(`Siswa "${studentName}" telah dihapus dari daftar tunggu.`, "success");
+                }
+            );
+        }
+
+        // Tandai siswa dari daftar Belum Masuk BIS menjadi "Tidak Ikut"
+        function tandaiSiswaTidakIkutDariKursi(id) {
+            const allList = getAllSiswaBelumDapatBis();
+            const student = allList.find(s => s.id === id || s.rawBelumBisId === id || (s.name && s.name.toLowerCase() === String(id).toLowerCase()));
+            if (!student) {
+                showToast("Data siswa tidak ditemukan!", "error");
+                return;
+            }
+
+            showConfirm(
+                "Tandai Siswa Tidak Ikut",
+                `Apakah Anda yakin siswa <b>${escapeHTML(student.name)}</b> (Kelas ${escapeHTML(student.class || '-')}) <b>TIDAK IKUT</b> Outing Class?<br><br><span class="text-xs text-rose-600">Siswa ini akan dihapus dari armada BIS, dipindahkan ke Rekap Siswa Tidak Ikut, dan tidak akan diberikan kursi.</span>`,
+                () => {
+                    const norm = (student.name || '').trim().toLowerCase();
+
+                    // 1. Update atau daftarkan di kaosData dengan status TIDAK IKUT
+                    let foundInKaos = false;
+                    if (Array.isArray(kaosData)) {
+                        const k = kaosData.find(item => (item.name || '').trim().toLowerCase() === norm);
+                        if (k) {
+                            k.size = 'TIDAK IKUT';
+                            k.catatan = 'Tidak ikut outing class';
+                            foundInKaos = true;
+                        }
+                    }
+
+                    if (!foundInKaos) {
+                        kaosData.push({
+                            id: generateId(),
+                            name: student.name.trim(),
+                            gender: student.gender || '',
+                            className: student.class || '8A',
+                            size: 'TIDAK IKUT',
+                            catatan: 'Tidak ikut outing class'
+                        });
+                    }
+                    saveKaosData();
+
+                    // 2. Hapus dari siswaBelumBis
+                    siswaBelumBis = siswaBelumBis.filter(b => (b.name || '').trim().toLowerCase() !== norm);
+                    saveSiswaBelumBisToLocalStorage();
+
+                    // 3. Eksekusi enforcement agar tidak ada di bus dan hotel
+                    syncSiswaTidakIkutEnforcement(true);
+
+                    renderBusSelector();
+                    renderKursiBelumDapatTable();
+                    renderTable();
+                    renderBusLayout();
+                    renderRekapBus();
+                    if (activeViewMode === 'kaos') renderKaosTable();
+
+                    showToast(`Siswa "${student.name}" telah ditandai TIDAK IKUT.`, "warning");
+                }
+            );
+        }
+
+        // --- SINKRONISASI OTOMATIS DARI DATA KAOS ---
+        function syncSiswaKaosKeKursi() {
+            if (!kaosData || kaosData.length === 0) {
+                showToast("Belum ada data kaos yang tersimpan untuk disinkronkan.", "warning");
+                return;
+            }
+
+            const activeBusNames = new Set(participants.map(p => (p.name || '').trim().toLowerCase()));
+            const currentBelumBisNames = new Set(siswaBelumBis.map(s => (s.name || '').trim().toLowerCase()));
+
+            const unassigned = [];
+            kaosData.forEach(item => {
+                if (isSiswaTidakIkut(item)) return; // skip siswa tidak ikut
+                const norm = (item.name || '').trim().toLowerCase();
+                if (!norm) return;
+                if (!activeBusNames.has(norm) && !currentBelumBisNames.has(norm)) {
+                    unassigned.push(item);
+                }
+            });
+
+            if (unassigned.length === 0) {
+                showToast("Semua siswa pemesan kaos sudah terdaftar di armada BIS atau sudah ada di daftar tunggu ini.", "info");
+                return;
+            }
+
+            showConfirm(
+                "Tarik Siswa Pemesan Kaos",
+                `Ditemukan <b>${unassigned.length} siswa</b> pemesan kaos yang belum masuk ke BIS manapun.<br><br>Tambahkan semua siswa ini ke daftar Siswa Belum Masuk BIS sekarang?`,
+                () => {
+                    unassigned.forEach(item => {
+                        siswaBelumBis.push({
+                            id: generateId(),
+                            name: item.name.trim(),
+                            gender: item.gender || '',
+                            class: item.className || '8A',
+                            targetBus: null,
+                            createdAt: new Date().toISOString()
+                        });
+                    });
+                    saveSiswaBelumBisToLocalStorage();
+                    renderBusSelector();
+                    renderKursiBelumDapatTable();
+                    showToast(`Berhasil menambahkan ${unassigned.length} siswa pemesan kaos ke daftar Kursi!`, "success");
+                }
+            );
+        }
+
+        // --- UPLOAD EXCEL SISWA BELUM MASUK BIS ---
+        function handleKursiExcelUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (typeof XLSX === 'undefined') {
+                showToast("Pustaka SheetJS belum siap!", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+                    if (!rows || rows.length < 2) {
+                        showToast("File Excel kosong atau format tidak sesuai!", "error");
+                        return;
+                    }
+
+                    // Cari index kolom
+                    const header = rows[0].map(h => String(h || '').trim().toLowerCase());
+                    let nameCol = header.findIndex(h => h.includes('nama') || h.includes('siswa') || h.includes('peserta') || h.includes('name'));
+                    let genderCol = header.findIndex(h => h.includes('l/p') || h.includes('gender') || h.includes('jenis') || h.includes('kelamin') || h.includes('sex'));
+                    let classCol = header.findIndex(h => h.includes('kelas') || h.includes('rombel') || h.includes('class'));
+                    let busCol = header.findIndex(h => h.includes('bis') || h.includes('bus') || h.includes('armada'));
+
+                    if (nameCol === -1) nameCol = 1; // Default kolom 2 jika tidak ada header jelas
+                    if (classCol === -1) classCol = 3;
+
+                    let addedCount = 0;
+                    for (let i = 1; i < rows.length; i++) {
+                        const row = rows[i];
+                        if (!row || row.length === 0) continue;
+                        const rawName = row[nameCol];
+                        if (!rawName) continue;
+                        const name = String(rawName).trim();
+                        if (!name || name.toLowerCase() === 'nama' || name.toLowerCase() === 'nama siswa') continue;
+
+                        let gender = '';
+                        if (genderCol !== -1 && row[genderCol]) {
+                            const gStr = String(row[genderCol]).trim().toUpperCase();
+                            if (gStr.startsWith('L') || gStr === '1' || gStr === 'LAKI-LAKI') gender = 'L';
+                            else if (gStr.startsWith('P') || gStr === '2' || gStr === 'PEREMPUAN') gender = 'P';
+                        }
+
+                        let rawClass = (classCol !== -1 && row[classCol]) ? String(row[classCol]).trim().toUpperCase() : '8A';
+                        if (!rawClass.startsWith('8') && rawClass.length === 1) rawClass = '8' + rawClass;
+
+                        let targetBus = null;
+                        if (busCol !== -1 && row[busCol]) {
+                            const bNum = parseInt(String(row[busCol]).replace(/\D/g, ''));
+                            if (bNum >= 1 && bNum <= totalBuses) targetBus = bNum;
+                        }
+
+                        // Cek apakah sudah ada di siswaBelumBis
+                        const exists = siswaBelumBis.some(s => s.name.trim().toLowerCase() === name.toLowerCase());
+                        if (!exists) {
+                            siswaBelumBis.push({
+                                id: generateId(),
+                                name: name,
+                                gender: gender,
+                                class: rawClass,
+                                targetBus: targetBus,
+                                createdAt: new Date().toISOString()
+                            });
+                            addedCount++;
+                        }
+                    }
+
+                    saveSiswaBelumBisToLocalStorage();
+                    renderBusSelector();
+                    renderKursiBelumDapatTable();
+                    showToast(`Berhasil menambahkan ${addedCount} siswa dari file Excel ke daftar Belum Masuk BIS!`, "success");
+                } catch (err) {
+                    console.error("Gagal membaca Excel Kursi:", err);
+                    showToast("Gagal memproses file Excel: " + err.message, "error");
+                }
+                event.target.value = '';
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // --- RENDER TABEL FITUR BELUM DAPAT BIS ---
+        function renderKursiBelumDapatTable() {
+            const tbody = document.getElementById('kursi-table-body');
+            const tfoot = document.getElementById('kursi-table-foot');
+            const emptyState = document.getElementById('kursi-empty-state');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+            if (tfoot) tfoot.innerHTML = '';
+
+            const allList = getAllSiswaBelumDapatBis();
+            const totalBelum = allList.length;
+            const totalKaos = allList.filter(s => s.hasSize).length;
+            const totalNoKaos = allList.filter(s => !s.hasSize).length;
+            const totalEmptySeats = getAllEmptySeatsCount();
+
+            // Update kartu statistik ringkasan
+            const unseatedEl = document.getElementById('kursi-unseated-count');
+            if (unseatedEl) unseatedEl.innerText = totalBelum;
+
+            const countKaosEl = document.getElementById('kursi-count-kaos');
+            if (countKaosEl) countKaosEl.innerText = totalKaos;
+
+            const countNoKaosEl = document.getElementById('kursi-count-nokaos');
+            if (countNoKaosEl) countNoKaosEl.innerText = totalNoKaos;
+
+            const emptySeatsEl = document.getElementById('kursi-empty-seats-count');
+            if (emptySeatsEl) emptySeatsEl.innerText = totalEmptySeats;
+
+            // Populate Filter Dropdowns jika belum ada
+            populateKursiFilterDropdowns();
+
+            // Ambil filter aktif
+            const filterKaos = document.getElementById('kursi-filter-kaos') ? document.getElementById('kursi-filter-kaos').value : 'ALL';
+            const filterBus = document.getElementById('kursi-filter-bus') ? document.getElementById('kursi-filter-bus').value : 'ALL';
+            const filterClass = document.getElementById('kursi-filter-class') ? document.getElementById('kursi-filter-class').value : 'ALL';
+            const filterGender = document.getElementById('kursi-filter-gender') ? document.getElementById('kursi-filter-gender').value : 'ALL';
+            const searchKeyword = (document.getElementById('kursi-search-input') ? document.getElementById('kursi-search-input').value : '').trim().toLowerCase();
+
+            let filtered = allList.filter(p => {
+                if (filterKaos === 'PILIH' && !p.hasSize) return false;
+                if (filterKaos === 'BELUM' && p.hasSize) return false;
+                if (filterBus === 'UNSET' && p.targetBus) return false;
+                if (filterBus !== 'ALL' && filterBus !== 'UNSET' && String(p.targetBus) !== filterBus) return false;
+                if (filterClass !== 'ALL' && p.class !== filterClass) return false;
+                if (filterGender !== 'ALL' && p.gender !== filterGender) return false;
+                if (searchKeyword) {
+                    const matchName = (p.name || '').toLowerCase().includes(searchKeyword);
+                    const matchClass = (p.class || '').toLowerCase().includes(searchKeyword);
+                    if (!matchName && !matchClass) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                if (emptyState) emptyState.classList.remove('hidden');
+                if (tfoot) tfoot.innerHTML = `<tr><td colspan="7" class="py-4 px-4 text-center text-slate-400 font-normal">Tidak ada siswa yang sesuai dengan filter pencarian.</td></tr>`;
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+
+            let filteredL = 0;
+            let filteredP = 0;
+            let filteredKaosCount = 0;
+            let filteredBelumKaosCount = 0;
+
+            filtered.forEach((item, index) => {
+                if (item.gender === 'L') filteredL++;
+                else if (item.gender === 'P') filteredP++;
+
+                if (item.hasSize) filteredKaosCount++;
+                else filteredBelumKaosCount++;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-purple-50/40 transition-colors border-b border-slate-100';
+
+                const genderBadge = item.gender === 'L' ?
+                    '<span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs">L</span>' :
+                    (item.gender === 'P' ?
+                        '<span class="inline-block px-2.5 py-0.5 rounded-md bg-pink-50 text-pink-700 border border-pink-200 font-bold text-xs">P</span>' :
+                        '-');
+
+                const kaosBadge = item.hasSize ?
+                    `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 font-extrabold text-xs shadow-2xs"><i class="fa-solid fa-shirt text-sky-500"></i> ${escapeHTML(item.size)}</span>` :
+                    `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 font-semibold text-xs"><i class="fa-solid fa-clock text-amber-500"></i> Belum Pilih (Bisa Ikut)</span>`;
+
+                const busBadge = item.targetBus ?
+                    `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 font-extrabold text-xs shadow-2xs"><i class="fa-solid fa-bus text-purple-600"></i> Rencana BIS ${item.targetBus}</span>` :
+                    `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 font-semibold text-xs"><i class="fa-solid fa-circle-question text-slate-400"></i> Belum Ditentukan</span>`;
+
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 text-center text-slate-400 font-semibold text-xs">${index + 1}</td>
+                    <td class="py-3.5 px-4 font-bold text-slate-800 text-sm">
+                        ${escapeHTML(item.name)}
+                    </td>
+                    <td class="py-3.5 px-4 text-center">${genderBadge}</td>
+                    <td class="py-3.5 px-4 text-center font-bold text-slate-700 text-xs">${escapeHTML(item.class || '-')}</td>
+                    <td class="py-3.5 px-4 text-center">${kaosBadge}</td>
+                    <td class="py-3.5 px-4 text-center">${busBadge}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="openPilihKursiModal('${item.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition" title="Pilih Armada BIS & Kursi Kosong">
+                                <i class="fa-solid fa-chair text-[11px]"></i> Masukkan ke BIS
+                            </button>
+                            <button onclick="openTambahKursiModal('${item.id}')" class="w-7 h-7 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 flex items-center justify-center border border-blue-200 text-xs transition" title="Edit Data Siswa">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="tandaiSiswaTidakIkutDariKursi('${item.id}')" class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-600 flex items-center justify-center border border-amber-200 text-xs transition" title="Tandai Siswa Tidak Ikut">
+                                <i class="fa-solid fa-user-xmark"></i>
+                            </button>
+                            ${item.rawBelumBisId ? `
+                            <button onclick="deleteSiswaBelumBis('${item.rawBelumBisId}')" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center border border-rose-200 text-xs transition" title="Hapus dari Daftar Tunggu">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (tfoot) {
+                tfoot.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="py-3.5 px-4 text-left font-bold text-xs uppercase tracking-wider text-slate-600">
+                            TOTAL DITAMPILKAN: <b class="text-purple-700">${filtered.length} Siswa</b> Belum Dapat BIS
+                        </td>
+                        <td colspan="3" class="py-3.5 px-4 text-right font-bold text-xs text-slate-600">
+                            Sudah Kaos: <b class="text-sky-600">${filteredKaosCount}</b> | Belum Pilih: <b class="text-amber-600">${filteredBelumKaosCount}</b> | L: <b class="text-blue-600">${filteredL}</b> | P: <b class="text-pink-600">${filteredP}</b>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function populateKursiFilterDropdowns() {
+            const classSelect = document.getElementById('kursi-filter-class');
+            if (classSelect && classSelect.options.length <= 1) {
+                kaosClasses.forEach(cls => {
+                    const opt = document.createElement('option');
+                    opt.value = cls;
+                    opt.innerText = `Kelas ${cls}`;
+                    classSelect.appendChild(opt);
+                });
+            }
+        }
+
+        // --- ALOKASIKAN KURSI & MASUKKAN KE BIS ---
+        function openPilihKursiModal(id) {
+            const allList = getAllSiswaBelumDapatBis();
+            let student = allList.find(item => item.id === id || item.rawBelumBisId === id || (item.name && item.name.toLowerCase() === String(id).toLowerCase()));
+            
+            if (!student) {
+                // Fallback check di participants
+                student = participants.find(item => item.id === id);
+            }
+
+            if (!student) {
+                showToast("Data siswa tidak ditemukan!", "error");
+                return;
+            }
+
+            document.getElementById('pilih-kursi-student-id').value = student.id;
+            document.getElementById('pilih-kursi-student-name').innerText = student.name;
+            
+            const sizeLabel = student.size ? `Ukuran Kaos: ${student.size}` : 'Ukuran Kaos: Belum Dipilih (Bisa Ikut)';
+            const genderLabel = student.gender === 'L' ? 'Laki-laki' : (student.gender === 'P' ? 'Perempuan' : '-');
+            document.getElementById('pilih-kursi-student-info').innerText = `Kelas: ${student.class || '-'} | Jenis Kelamin: ${genderLabel} | ${sizeLabel}`;
+
+            const busSelect = document.getElementById('pilih-kursi-bus-select');
+            busSelect.innerHTML = '';
+            
+            const defaultBus = (student.targetBus && student.targetBus >= 1 && student.targetBus <= totalBuses)
+                ? Number(student.targetBus)
+                : (currentBus >= 1 && currentBus <= totalBuses ? currentBus : 1);
+
+            for (let i = 1; i <= totalBuses; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                const emptyCount = getEmptySeatsForBus(i).length;
+                opt.innerText = `BIS ${i} (${emptyCount} Kursi Kosong)`;
+                if (i === defaultBus) opt.selected = true;
+                busSelect.appendChild(opt);
+            }
+
+            updateEmptySeatsDropdown();
+            openModal('pilih-kursi-modal');
+        }
+
+        function updateEmptySeatsDropdown() {
+            const busSelect = document.getElementById('pilih-kursi-bus-select');
+            const seatSelect = document.getElementById('pilih-kursi-seat-select');
+            const badgeCount = document.getElementById('pilih-kursi-badge-count');
+            const infoText = document.getElementById('pilih-kursi-empty-info');
+            if (!busSelect || !seatSelect) return;
+
+            const chosenBusId = Number(busSelect.value) || 1;
+            const emptySeats = getEmptySeatsForBus(chosenBusId);
+
+            seatSelect.innerHTML = '';
+
+            if (emptySeats.length === 0) {
+                seatSelect.innerHTML = '<option value="">❌ Armada BIS ini sudah PENUH (0 Kursi Kosong)</option>';
+                seatSelect.disabled = true;
+                if (badgeCount) badgeCount.innerText = 'Penuh (52/52)';
+                if (infoText) infoText.innerHTML = '<span class="text-rose-600 font-bold">Armada BIS ini sudah terisi penuh 52 kursi. Silakan pilih armada BIS lain.</span>';
+                return;
+            }
+
+            seatSelect.disabled = false;
+            if (badgeCount) badgeCount.innerText = `${emptySeats.length} Kursi Kosong Tersedia`;
+            if (infoText) infoText.innerText = `Tersedia nomor kursi: ${emptySeats.slice(0, 10).join(', ')}${emptySeats.length > 10 ? '...' : ''}`;
+
+            emptySeats.forEach(seatNum => {
+                const opt = document.createElement('option');
+                opt.value = seatNum;
+                opt.innerText = `Kursi #${String(seatNum).padStart(2, '0')}`;
+                seatSelect.appendChild(opt);
+            });
+        }
+
+        function saveQuickSeatAssignment() {
+            const studentId = document.getElementById('pilih-kursi-student-id').value;
+            const chosenBusId = Number(document.getElementById('pilih-kursi-bus-select').value);
+            const chosenSeat = Number(document.getElementById('pilih-kursi-seat-select').value);
+
+            if (!chosenSeat) {
+                showToast("Pilih nomor kursi yang valid!", "error");
+                return;
+            }
+
+            // Cek apakah kursi sudah ditempati di bus tujuan
+            const isTaken = participants.some(other => other.id !== studentId && Number(other.busId) === chosenBusId && Number(other.seat) === chosenSeat);
+            if (isTaken) {
+                showToast(`Kursi #${chosenSeat} di BIS ${chosenBusId} sudah ditempati siswa lain! Silakan pilih kursi lain.`, "error");
+                updateEmptySeatsDropdown();
+                return;
+            }
+
+            const allList = getAllSiswaBelumDapatBis();
+            let student = allList.find(item => item.id === studentId || item.rawBelumBisId === studentId || (item.name && item.name.toLowerCase() === String(studentId).toLowerCase()));
+
+            if (!student) {
+                student = participants.find(item => item.id === studentId);
+            }
+
+            if (!student) {
+                showToast("Data siswa tidak ditemukan!", "error");
+                return;
+            }
+
+            // Validasi siswa tidak ikut
+            if (isSiswaTidakIkut(student)) {
+                showToast("Siswa ini berstatus TIDAK IKUT dan tidak dapat dimasukkan ke armada BIS!", "error");
+                closeModalById('pilih-kursi-modal');
+                return;
+            }
+
+            const norm = (student.name || '').trim().toLowerCase();
+            let p = participants.find(item => (item.name || '').trim().toLowerCase() === norm);
+
+            if (p) {
+                // Sudah ada di participants -> perbarui bus dan nomor kursi
+                p.busId = chosenBusId;
+                p.seat = chosenSeat;
+                if (!p.gender && student.gender) p.gender = student.gender;
+                if (!p.class && student.class) p.class = student.class;
+                if (!p.paidDate) p.paidDate = new Date().toISOString().split('T')[0];
+            } else {
+                // Tambahkan entri baru ke participants
+                const newP = {
+                    id: generateId(),
+                    busId: chosenBusId,
+                    seat: chosenSeat,
+                    name: student.name.trim(),
+                    gender: student.gender || '',
+                    class: student.class || '',
+                    paidDate: new Date().toISOString().split('T')[0]
+                };
+                participants.push(newP);
+                p = newP;
+            }
+
+            // Hapus dari daftar tunggu siswaBelumBis jika ada
+            if (student.rawBelumBisId) {
+                siswaBelumBis = siswaBelumBis.filter(item => item.id !== student.rawBelumBisId);
+            } else {
+                siswaBelumBis = siswaBelumBis.filter(item => (item.name || '').trim().toLowerCase() !== norm);
+            }
+            saveSiswaBelumBisToLocalStorage();
+
+            saveToLocalStorage();
+            if (typeof isSupabaseConnected !== 'undefined' && isSupabaseConnected) saveToSupabase();
+
+            closeModalById('pilih-kursi-modal');
+            renderBusSelector();
+            renderKursiBelumDapatTable();
+            renderBusLayout();
+            renderTable();
+            renderRekapBus();
+
+            showToast(`✅ Berhasil! ${p.name} berhasil dimasukkan ke BIS ${chosenBusId} (Kursi #${chosenSeat}).`, "success");
+
+            // Otomatis kirim konfirmasi WA ke Bendahara bila fitur auto-send aktif
+            if (typeof handlePostSaveSeatWA === 'function') {
+                handlePostSaveSeatWA(p, true);
+            }
+        }
+
+        // --- EKSPOR DATA FITUR BELUM DAPAT BIS ---
+        function exportKursiExcel() {
+            if (typeof XLSX === 'undefined') {
+                showToast("Pustaka SheetJS belum siap, beralih ke CSV...", "warning");
+                exportKursiCSV();
+                return;
+            }
+
+            const wb = XLSX.utils.book_new();
+            const aoa = [
+                ["No", "Nama Siswa", "L/P", "Kelas", "Ukuran Kaos", "Rencana Penempatan BIS", "Keterangan"]
+            ];
+
+            const allList = getAllSiswaBelumDapatBis();
+            allList.forEach((p, idx) => {
+                aoa.push([
+                    idx + 1,
+                    p.name || '',
+                    p.gender || '-',
+                    p.class || '-',
+                    p.size ? p.size : 'Belum Pilih (Bisa Ikut)',
+                    p.targetBus ? `Rencana BIS ${p.targetBus}` : 'Belum Ditentukan',
+                    'Belum Dimasukkan ke Daftar BIS (Menunggu Kursi)'
+                ]);
+            });
+
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = [{ wch: 6 }, { wch: 32 }, { wch: 8 }, { wch: 12 }, { wch: 18 }, { wch: 25 }, { wch: 45 }];
+            XLSX.utils.book_append_sheet(wb, ws, "Siswa Belum Dapat BIS");
+
+            XLSX.writeFile(wb, "Daftar_Siswa_Belum_Dapat_BIS.xlsx");
+            showToast("File Excel Siswa Belum Dapat BIS berhasil diunduh.", "success");
+        }
+
+        function exportKursiCSV() {
+            let csv = "NO;NAMA SISWA;L/P;KELAS;UKURAN KAOS;STATUS BIS;KETERANGAN\n";
+            const allList = getAllSiswaBelumDapatBis();
+            allList.forEach((p, idx) => {
+                const sizeText = p.size ? p.size : 'Belum Pilih (Bisa Ikut)';
+                const statusBis = p.targetBus ? `Rencana BIS ${p.targetBus}` : 'Belum Ditentukan';
+                csv += `${idx + 1};${escapeCSV(p.name)};${escapeCSV(p.gender || '-')};${escapeCSV(p.class || '-')};${escapeCSV(sizeText)};${escapeCSV(statusBis)};${escapeCSV('Belum Dimasukkan ke Daftar BIS (Menunggu Kursi)')}\n`;
+            });
+            downloadCSV("Daftar_Siswa_Belum_Dapat_BIS.csv", csv);
+            showToast("File CSV Siswa Belum Dapat BIS berhasil diunduh.", "success");
         }
 
         // ============================================================
@@ -4442,12 +5852,12 @@
         }
 
         function exportPendampingCSV() {
-            let csv = "No,Nama Pendamping,L/P,No HP,Penugasan,BIS\n";
+            let csv = "NO;NAMA PENDAMPING;L/P;NO HP / WHATSAPP;PENUGASAN;ARMADA BIS\n";
             pendampingData.forEach((item, idx) => {
-                csv += `${idx + 1},${escapeCSV(item.name)},${item.gender || '-'},${escapeCSV(item.phone || '-')},${escapeCSV(item.role || 'Guru Pendamping')},${escapeCSV(item.assignment || 'Umum/Panitia')}\n`;
+                csv += `${idx + 1};${escapeCSV(item.name)};${escapeCSV(item.gender || '-')};${escapeCSV(item.phone || '-')};${escapeCSV(item.role || 'Guru Pendamping')};${escapeCSV(item.assignment || 'Umum/Panitia')}\n`;
             });
             downloadCSV(`Data_Pendamping_Guru.csv`, csv);
-            showToast("File data pendamping berhasil diunduh.", "success");
+            showToast("File data pendamping CSV berhasil diunduh.", "success");
         }
 
         // ============================================================
@@ -5508,6 +6918,7 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                         hotelRooms: hotelRooms,
                         kaosData: kaosData,
                         pendampingData: pendampingData,
+                        siswaBelumBis: siswaBelumBis,
                         settings: {
                             waBendaharaPhone: localStorage.getItem('wa_bendahara_phone') || '',
                             waBendaharaName: getWABendaharaName(),
@@ -5537,6 +6948,7 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
             if (Array.isArray(data.hotelRooms)) hotelRooms = data.hotelRooms;
             if (Array.isArray(data.kaosData)) kaosData = data.kaosData;
             if (Array.isArray(data.pendampingData)) pendampingData = data.pendampingData;
+            if (Array.isArray(data.siswaBelumBis)) siswaBelumBis = data.siswaBelumBis;
 
             // Pastikan aturan Siswa Tidak Ikut tetap ditegakkan saat menerima update multi-PC
             if (typeof syncSiswaTidakIkutEnforcement === 'function') {
@@ -5564,6 +6976,7 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                 localStorage.setItem('hotelRoomsDataV1', JSON.stringify(hotelRooms));
                 localStorage.setItem('kaosDataV1', JSON.stringify(kaosData));
                 localStorage.setItem('pendampingDataV1', JSON.stringify(pendampingData));
+                localStorage.setItem('siswaBelumBisDataV1', JSON.stringify(siswaBelumBis));
             } catch (e) {}
 
             const inputModal = document.getElementById('input-modal');
@@ -5704,6 +7117,8 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                 renderTable();
                 renderHotelRooms();
                 renderRekapBus();
+            } else if (activeViewMode === 'kursi') {
+                renderKursiBelumDapatTable();
             } else if (activeViewMode === 'kaos') {
                 renderKaosTabs();
                 renderKaosTable();
@@ -5724,7 +7139,8 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                 participants: participants,
                 hotelRooms: hotelRooms,
                 kaosData: kaosData,
-                pendampingData: pendampingData
+                pendampingData: pendampingData,
+                siswaBelumBis: siswaBelumBis
             };
             const jsonStr = JSON.stringify(backupObj, null, 2);
             const blob = new Blob([jsonStr], { type: 'application/json' });
@@ -5747,7 +7163,7 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
             reader.onload = function(e) {
                 try {
                     const data = JSON.parse(e.target.result);
-                    if (Array.isArray(data.participants) || Array.isArray(data.kaosData)) {
+                    if (Array.isArray(data.participants) || Array.isArray(data.kaosData) || Array.isArray(data.siswaBelumBis)) {
                         applyIncomingData(data, "Impor Cadangan", false);
                         broadcastMultiPCSync("Impor Cadangan JSON");
                         showToast("Data cadangan berhasil dipulihkan & disinkronkan!", "success");
