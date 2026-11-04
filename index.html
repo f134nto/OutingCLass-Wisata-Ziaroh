@@ -259,6 +259,46 @@
                     </div>
                 </div>
                 
+                <!-- GLOBAL SEARCH BAR SISWA (PENCARIAN CEPAT NAMA, KELAS, BIS, KAMAR HOTEL) -->
+                <div class="mb-8" id="dashboard-global-search-area">
+                    <div class="bg-white/10 dark-glass p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl backdrop-blur-md transition-all duration-300 focus-within:border-indigo-400 focus-within:ring-4 focus-within:ring-indigo-500/25">
+                        <div class="flex items-center gap-3 px-2 sm:px-3">
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-base sm:text-lg shadow-md shrink-0">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <label for="global-student-search-input" class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-indigo-200 mb-0.5">
+                                    Pencarian Cepat Siswa (Nama, Kelas, BIS, Kamar Hotel)
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="global-student-search-input" 
+                                    oninput="handleGlobalStudentSearch(event)" 
+                                    onkeydown="handleGlobalSearchKeydown(event)"
+                                    onfocus="if (this.value.trim().length > 0) handleGlobalStudentSearch(event);"
+                                    placeholder="Ketik nama siswa, kelas, nomor BIS, atau kamar hotel untuk mencari instan..." 
+                                    autocomplete="off"
+                                    class="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base font-semibold focus:outline-none"
+                                >
+                            </div>
+                            <!-- Clear Button -->
+                            <button 
+                                id="global-search-clear-btn" 
+                                onclick="clearGlobalStudentSearch()" 
+                                class="hidden w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs transition shrink-0" 
+                                title="Hapus / Tutup Pencarian"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- HASIL PENCARIAN (EXPANDABLE CARD) -->
+                    <div id="global-search-results-box" class="hidden mt-4 bg-white rounded-3xl shadow-2xl border border-slate-200/90 overflow-hidden text-slate-800 transition-all duration-300">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
                 <!-- Quick Metric Cards (3 Cards) -->
                 <div id="bus-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-8">
                     
@@ -2281,6 +2321,546 @@
         function getParticipantById(id) {
             return participants.find(p => p.id === id);
         }
+
+        // ============================================================
+        // FITUR PENCARIAN CEPAT SISWA (NAMA, KELAS, BIS, KAMAR HOTEL)
+        // ============================================================
+        let lastGlobalSearchKeyword = '';
+        let lastGlobalSearchResults = [];
+
+        function getAllStudentsDirectory() {
+            const map = new Map(); // normName -> student object
+
+            // 1. Ambil data dari manifest participants (BIS 1 - 7)
+            if (Array.isArray(participants)) {
+                participants.forEach(p => {
+                    const name = (p.name || '').trim();
+                    if (!name) return;
+                    const norm = name.toLowerCase();
+                    const bId = Number(p.busId);
+                    const validBus = (bId >= 1 && bId <= totalBuses) ? bId : null;
+
+                    map.set(norm, {
+                        id: p.id || generateId(),
+                        name: name,
+                        gender: p.gender || '',
+                        class: p.class || '',
+                        busId: validBus,
+                        seat: p.seat ? Number(p.seat) : null,
+                        paidDate: p.paidDate || '',
+                        roomNo: null,
+                        hotelBusId: null,
+                        kaosSize: '',
+                        targetBus: null,
+                        isTidakIkut: false
+                    });
+                });
+            }
+
+            // 2. Gabungkan data penempatan Kamar Hotel
+            if (Array.isArray(hotelRooms)) {
+                hotelRooms.forEach(h => {
+                    const name = (h.name || '').trim();
+                    if (!name) return;
+                    const norm = name.toLowerCase();
+                    let st = map.get(norm);
+                    if (!st) {
+                        st = {
+                            id: h.id || generateId(),
+                            name: name,
+                            gender: h.gender || '',
+                            class: h.class || '',
+                            busId: (h.busId >= 1 && h.busId <= totalBuses) ? Number(h.busId) : null,
+                            seat: null,
+                            paidDate: '',
+                            roomNo: h.roomNo || null,
+                            hotelBusId: h.busId || null,
+                            kaosSize: '',
+                            targetBus: null,
+                            isTidakIkut: false
+                        };
+                        map.set(norm, st);
+                    } else {
+                        if (!st.roomNo && h.roomNo) st.roomNo = h.roomNo;
+                        if (!st.hotelBusId && h.busId) st.hotelBusId = h.busId;
+                        if (!st.class && h.class) st.class = h.class;
+                        if (!st.gender && h.gender) st.gender = h.gender;
+                        if (!st.busId && h.busId) st.busId = Number(h.busId);
+                    }
+                });
+            }
+
+            // 3. Gabungkan data Kaos Seragam
+            if (Array.isArray(kaosData)) {
+                kaosData.forEach(k => {
+                    const name = (k.name || '').trim();
+                    if (!name) return;
+                    const norm = name.toLowerCase();
+                    let st = map.get(norm);
+                    const rawSize = (k.size || '').trim();
+                    const upperSize = rawSize.toUpperCase();
+                    const isTidak = (upperSize === 'TIDAK IKUT' || upperSize.includes('TIDAK IKUT') || upperSize === 'TIDAK');
+
+                    if (!st) {
+                        st = {
+                            id: k.id || generateId(),
+                            name: name,
+                            gender: k.gender || '',
+                            class: k.className || '',
+                            busId: null,
+                            seat: null,
+                            paidDate: '',
+                            roomNo: null,
+                            hotelBusId: null,
+                            kaosSize: isTidak ? 'Tidak Ikut' : (validKaosSizes.includes(upperSize) ? upperSize : rawSize),
+                            targetBus: null,
+                            isTidakIkut: isTidak
+                        };
+                        map.set(norm, st);
+                    } else {
+                        if (!st.class && k.className) st.class = k.className;
+                        if (!st.gender && k.gender) st.gender = k.gender;
+                        if (!st.kaosSize && rawSize) {
+                            st.kaosSize = isTidak ? 'Tidak Ikut' : (validKaosSizes.includes(upperSize) ? upperSize : rawSize);
+                        }
+                        if (isTidak) st.isTidakIkut = true;
+                    }
+                });
+            }
+
+            // 4. Gabungkan data Siswa Belum Bis (Daftar Tunggu)
+            if (Array.isArray(siswaBelumBis)) {
+                siswaBelumBis.forEach(s => {
+                    const name = (s.name || '').trim();
+                    if (!name) return;
+                    const norm = name.toLowerCase();
+                    let st = map.get(norm);
+                    if (!st) {
+                        st = {
+                            id: s.id || generateId(),
+                            name: name,
+                            gender: s.gender || '',
+                            class: s.class || '',
+                            busId: null,
+                            seat: null,
+                            paidDate: '',
+                            roomNo: null,
+                            hotelBusId: null,
+                            kaosSize: s.size || '',
+                            targetBus: s.targetBus ? Number(s.targetBus) : null,
+                            isTidakIkut: (String(s.size || '').toUpperCase().includes('TIDAK'))
+                        };
+                        map.set(norm, st);
+                    } else {
+                        if (!st.class && s.class) st.class = s.class;
+                        if (!st.gender && s.gender) st.gender = s.gender;
+                        if (!st.targetBus && s.targetBus) st.targetBus = Number(s.targetBus);
+                        if (!st.kaosSize && s.size) st.kaosSize = s.size;
+                    }
+                });
+            }
+
+            return Array.from(map.values());
+        }
+
+        function handleGlobalStudentSearch(e) {
+            const input = document.getElementById('global-student-search-input');
+            const clearBtn = document.getElementById('global-search-clear-btn');
+            const resultsBox = document.getElementById('global-search-results-box');
+            if (!input || !resultsBox) return;
+
+            const query = (input.value || '').trim();
+            lastGlobalSearchKeyword = query;
+
+            if (query.length === 0) {
+                if (clearBtn) clearBtn.classList.add('hidden');
+                resultsBox.classList.add('hidden');
+                resultsBox.innerHTML = '';
+                lastGlobalSearchResults = [];
+                return;
+            }
+
+            if (clearBtn) clearBtn.classList.remove('hidden');
+
+            const q = query.toLowerCase();
+            const allStudents = getAllStudentsDirectory();
+
+            // Filter pencarian cerdas (Nama, Kelas, No Kamar Hotel, Armada BIS, Nomor Kursi)
+            const matches = allStudents.filter(st => {
+                const name = (st.name || '').toLowerCase();
+                const cls = (st.class || '').toLowerCase();
+                const room = (st.roomNo ? String(st.roomNo).toLowerCase() : '');
+                const busStr = st.busId ? `bis ${st.busId} bus ${st.busId}` : '';
+                const seatStr = st.seat ? `kursi ${st.seat} #${st.seat}` : '';
+
+                if (name.includes(q)) return true;
+                if (cls.includes(q)) return true;
+                if (room && (room === q || room.includes(q) || ('kamar ' + room).includes(q))) return true;
+                if (busStr.includes(q)) return true;
+                if (seatStr.includes(q)) return true;
+                return false;
+            });
+
+            // Urutkan: prioritas nama berawalan kata kunci -> abjad kelas -> nama
+            matches.sort((a, b) => {
+                const nameA = (a.name || '').toLowerCase();
+                const nameB = (b.name || '').toLowerCase();
+                const aStarts = nameA.startsWith(q);
+                const bStarts = nameB.startsWith(q);
+                if (aStarts && !bStarts) return -1;
+                if (!aStarts && bStarts) return 1;
+
+                const clsA = (a.class || '');
+                const clsB = (b.class || '');
+                if (clsA !== clsB) return clsA.localeCompare(clsB);
+                return nameA.localeCompare(nameB);
+            });
+
+            lastGlobalSearchResults = matches;
+            renderGlobalSearchResults(query, matches);
+        }
+
+        function renderGlobalSearchResults(keyword, matches) {
+            const resultsBox = document.getElementById('global-search-results-box');
+            if (!resultsBox) return;
+
+            resultsBox.classList.remove('hidden');
+
+            if (matches.length === 0) {
+                resultsBox.innerHTML = `
+                    <div class="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <h4 class="text-sm font-bold">Hasil Pencarian: "${escapeHTML(keyword)}"</h4>
+                        </div>
+                        <button onclick="closeGlobalSearchResults()" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs transition">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="p-8 sm:p-10 text-center flex flex-col items-center justify-center bg-slate-50/50">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl mb-3 border border-amber-200 shadow-inner">
+                            <i class="fa-solid fa-user-slash"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-800 mb-1">Siswa Tidak Ditemukan</h4>
+                        <p class="text-xs text-slate-500 max-w-md">Tidak ditemukan siswa dengan kata kunci "<b class="text-slate-700">${escapeHTML(keyword)}</b>". Silakan periksa kembali ejaan nama siswa, kelas, nomor BIS, atau nomor kamar hotel.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let rowsHTML = '';
+            matches.forEach((st, idx) => {
+                // 1. Badge Gender
+                const genderBadge = st.gender === 'L' ?
+                    '<span class="inline-block px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-bold text-[10px]">L</span>' :
+                    (st.gender === 'P' ?
+                        '<span class="inline-block px-2 py-0.5 rounded-md bg-pink-50 text-pink-700 border border-pink-200 font-bold text-[10px]">P</span>' :
+                        '');
+
+                // 2. Badge Kaos (jika ada)
+                let kaosBadge = '';
+                if (st.kaosSize) {
+                    if (st.kaosSize === 'Tidak Ikut' || st.isTidakIkut) {
+                        kaosBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold"><i class="fa-solid fa-ban text-[9px]"></i> Tidak Ikut</span>';
+                    } else {
+                        kaosBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold"><i class="fa-solid fa-shirt text-[9px]"></i> ${escapeHTML(st.kaosSize)}</span>`;
+                    }
+                }
+
+                // 3. Kolom BIS
+                let bisHTML = '';
+                if (st.isTidakIkut) {
+                    bisHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 font-semibold text-xs"><i class="fa-solid fa-ban text-slate-400"></i> Batal / Tanpa BIS</span>`;
+                } else if (st.busId) {
+                    const lunasBadge = st.paidDate ? 
+                        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold"><i class="fa-solid fa-check text-[9px]"></i> Lunas</span>` :
+                        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-extrabold"><i class="fa-solid fa-clock text-[9px]"></i> Belum Lunas</span>`;
+                    
+                    const seatBadge = st.seat ? 
+                        `<b class="text-indigo-900 font-extrabold">Kursi #${String(st.seat).padStart(2, '0')}</b>` : 
+                        `<span class="text-amber-700 font-bold text-[11px]">Belum pilih kursi</span>`;
+
+                    bisHTML = `
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 font-extrabold text-xs shadow-2xs">
+                                    <i class="fa-solid fa-bus text-purple-600"></i> BIS ${st.busId}
+                                </span>
+                                <span class="text-xs">${seatBadge}</span>
+                            </div>
+                            <div>${lunasBadge}</div>
+                        </div>
+                    `;
+                } else if (st.targetBus) {
+                    bisHTML = `
+                        <div class="flex flex-col gap-1">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs">
+                                <i class="fa-solid fa-bus text-indigo-500"></i> Rencana BIS ${st.targetBus}
+                            </span>
+                            <span class="text-[10px] text-amber-600 font-medium">Belum masuk daftar bis</span>
+                        </div>
+                    `;
+                } else {
+                    bisHTML = `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs">
+                            <i class="fa-solid fa-chair text-rose-400"></i> Belum Masuk BIS
+                        </span>
+                    `;
+                }
+
+                // 4. Kolom Kamar Hotel
+                let hotelHTML = '';
+                if (st.roomNo) {
+                    // Cari teman sekamar jika ada
+                    let roommates = [];
+                    if (Array.isArray(hotelRooms)) {
+                        roommates = hotelRooms
+                            .filter(h => String(h.roomNo).trim().toLowerCase() === String(st.roomNo).trim().toLowerCase() && 
+                                         (st.hotelBusId ? Number(h.busId) === Number(st.hotelBusId) : true) &&
+                                         (h.name || '').trim().toLowerCase() !== st.name.toLowerCase())
+                            .map(h => h.name.trim());
+                    }
+
+                    let roommatesHTML = '';
+                    if (roommates.length > 0) {
+                        const displayMates = roommates.slice(0, 3).join(', ') + (roommates.length > 3 ? ` +${roommates.length - 3} lainnya` : '');
+                        roommatesHTML = `<div class="text-[11px] text-slate-500 mt-1 leading-tight"><span class="font-bold text-slate-600">Sekamar:</span> ${escapeHTML(displayMates)}</div>`;
+                    }
+
+                    hotelHTML = `
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs shadow-2xs">
+                                <i class="fa-solid fa-bed text-emerald-600"></i> Kamar ${escapeHTML(String(st.roomNo))}
+                            </span>
+                            ${st.hotelBusId ? `<span class="text-[10px] text-slate-400 ml-1 font-semibold">(BIS ${st.hotelBusId})</span>` : ''}
+                            ${roommatesHTML}
+                        </div>
+                    `;
+                } else {
+                    hotelHTML = `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-50 text-slate-400 border border-slate-200 text-xs italic">
+                            <i class="fa-solid fa-bed text-slate-300"></i> Belum ada kamar
+                        </span>
+                    `;
+                }
+
+                // 5. Kolom Aksi Cepat
+                let actionBtns = '';
+                if (st.busId) {
+                    actionBtns += `
+                        <button onclick="jumpToStudentBus(${st.busId}, ${st.seat || 'null'}, '${escapeHTML(st.name.replace(/'/g, "\\'"))}')" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition" title="Lihat posisi siswa di Denah BIS ${st.busId}">
+                            <i class="fa-solid fa-location-dot text-[10px]"></i> Buka BIS ${st.busId}
+                        </button>
+                    `;
+                } else if (!st.isTidakIkut) {
+                    actionBtns += `
+                        <button onclick="jumpToBelumDapatBis('${escapeHTML(st.name.replace(/'/g, "\\'"))}')" class="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 font-bold text-xs flex items-center gap-1 transition" title="Masukkan siswa ini ke armada BIS">
+                            <i class="fa-solid fa-bus text-[10px]"></i> Masuk BIS
+                        </button>
+                    `;
+                }
+
+                if (st.roomNo) {
+                    actionBtns += `
+                        <button onclick="jumpToStudentHotel(${st.hotelBusId || st.busId || 1}, '${escapeHTML(String(st.roomNo))}', '${escapeHTML(st.name.replace(/'/g, "\\'"))}')" class="px-2 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs flex items-center gap-1 transition" title="Buka data Kamar Hotel ${st.roomNo}">
+                            <i class="fa-solid fa-bed text-[10px]"></i> Kamar
+                        </button>
+                    `;
+                }
+
+                rowsHTML += `
+                    <tr class="hover:bg-indigo-50/40 transition-colors border-b border-slate-100">
+                        <td class="py-3 px-3 sm:px-4 text-center text-slate-400 font-semibold text-xs">${idx + 1}</td>
+                        <td class="py-3 px-3 sm:px-4">
+                            <div class="font-bold text-slate-900 text-sm flex items-center gap-1.5 flex-wrap">
+                                <span>${escapeHTML(st.name)}</span>
+                                ${genderBadge}
+                                ${kaosBadge}
+                            </div>
+                        </td>
+                        <td class="py-3 px-3 sm:px-4 text-center">
+                            <span class="inline-block px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-extrabold text-xs border border-indigo-200">
+                                ${escapeHTML(st.class || '-')}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 sm:px-4">${bisHTML}</td>
+                        <td class="py-3 px-3 sm:px-4">${hotelHTML}</td>
+                        <td class="py-3 px-3 sm:px-4 text-center">
+                            <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                                ${actionBtns || '<span class="text-slate-300">-</span>'}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            resultsBox.innerHTML = `
+                <!-- Result Header -->
+                <div class="p-3.5 sm:p-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-users-viewfinder"></i>
+                        </span>
+                        <div>
+                            <h4 class="text-sm sm:text-base font-black text-white leading-tight">
+                                Hasil Pencarian: <span class="text-amber-400">"${escapeHTML(keyword)}"</span>
+                            </h4>
+                            <span class="text-[11px] text-slate-300">Ditemukan <b class="text-white">${matches.length}</b> siswa</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="downloadGlobalSearchCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs" title="Unduh hasil pencarian ini ke CSV">
+                            <i class="fa-solid fa-file-excel"></i> Unduh CSV
+                        </button>
+                        <button onclick="closeGlobalSearchResults()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center text-xs transition" title="Tutup hasil pencarian">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Table -->
+                <div class="overflow-x-auto max-h-[460px] layout-scroll">
+                    <table class="w-full text-left border-collapse min-w-[720px]">
+                        <thead>
+                            <tr class="bg-slate-100/90 text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider font-bold">
+                                <th class="py-3 px-3 sm:px-4 w-12 text-center">No</th>
+                                <th class="py-3 px-3 sm:px-4">Nama Siswa</th>
+                                <th class="py-3 px-3 sm:px-4 text-center w-24">Kelas</th>
+                                <th class="py-3 px-3 sm:px-4 w-52">Armada BIS</th>
+                                <th class="py-3 px-3 sm:px-4 w-60">Kamar Hotel</th>
+                                <th class="py-3 px-3 sm:px-4 text-center w-36">Aksi Cepat</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm bg-white">
+                            ${rowsHTML}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Result Footer -->
+                <div class="p-3 px-5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <span class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span>Klik tombol <b>Buka BIS</b> untuk melihat posisi kursi siswa pada denah armada bus.</span>
+                    </span>
+                    <span class="text-slate-400 text-[11px]">Tekan <b>Esc</b> untuk menutup</span>
+                </div>
+            `;
+        }
+
+        function clearGlobalStudentSearch() {
+            const input = document.getElementById('global-student-search-input');
+            const clearBtn = document.getElementById('global-search-clear-btn');
+            const resultsBox = document.getElementById('global-search-results-box');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (resultsBox) {
+                resultsBox.classList.add('hidden');
+                resultsBox.innerHTML = '';
+            }
+            lastGlobalSearchKeyword = '';
+            lastGlobalSearchResults = [];
+        }
+
+        function closeGlobalSearchResults() {
+            const resultsBox = document.getElementById('global-search-results-box');
+            if (resultsBox) {
+                resultsBox.classList.add('hidden');
+            }
+        }
+
+        function handleGlobalSearchKeydown(e) {
+            if (e.key === 'Escape') {
+                closeGlobalSearchResults();
+            }
+        }
+
+        function jumpToStudentBus(busId, seat, studentName) {
+            activeViewMode = 'bus';
+            currentTab = 'denah';
+            switchBus(busId);
+            switchTab('denah');
+            closeGlobalSearchResults();
+
+            const denahEl = document.getElementById('bus-specific-view');
+            if (denahEl) {
+                denahEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            if (seat) {
+                showToast(`Menampilkan ${studentName} di BIS ${busId} (Kursi #${seat})`, 'info');
+                setTimeout(() => {
+                    const seatElements = document.querySelectorAll('#seat-grid .seat');
+                    seatElements.forEach(s => {
+                        if (s.innerText.includes(String(seat))) {
+                            s.classList.add('ring-4', 'ring-amber-400', 'scale-105');
+                            setTimeout(() => s.classList.remove('ring-4', 'ring-amber-400', 'scale-105'), 3500);
+                        }
+                    });
+                }, 500);
+            } else {
+                showToast(`Menampilkan BIS ${busId} (${studentName} belum ada nomor kursi)`, 'info');
+            }
+        }
+
+        function jumpToStudentHotel(busId, roomNo, studentName) {
+            activeViewMode = 'bus';
+            currentTab = 'kamar';
+            switchBus(busId);
+            switchTab('kamar');
+            closeGlobalSearchResults();
+
+            const kamarEl = document.getElementById('content-kamar');
+            if (kamarEl) {
+                kamarEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            showToast(`Membuka Kamar ${roomNo} di BIS ${busId} (${studentName})`, 'info');
+        }
+
+        function jumpToBelumDapatBis(studentName) {
+            applyKursiView();
+            closeGlobalSearchResults();
+            const searchInput = document.getElementById('kursi-search-input');
+            if (searchInput) {
+                searchInput.value = studentName;
+                renderKursiBelumDapatTable();
+            }
+            const kursiView = document.getElementById('kursi-view');
+            if (kursiView) {
+                kursiView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            showToast(`Menampilkan "${studentName}" di menu Belum Dapat BIS`, 'info');
+        }
+
+        function downloadGlobalSearchCSV() {
+            if (!lastGlobalSearchResults || lastGlobalSearchResults.length === 0) {
+                showToast("Tidak ada data pencarian untuk diunduh.", "warning");
+                return;
+            }
+            let csv = "NO;NAMA SISWA;L/P;KELAS;ARMADA BIS;NOMOR KURSI;STATUS LUNAS;KAMAR HOTEL;UKURAN KAOS\n";
+            lastGlobalSearchResults.forEach((s, idx) => {
+                const bisText = s.busId ? `BIS ${s.busId}` : (s.targetBus ? `Rencana BIS ${s.targetBus}` : (s.isTidakIkut ? 'Tidak Ikut' : 'Belum Dapat BIS'));
+                const seatText = s.seat ? String(s.seat) : '-';
+                const lunasText = s.paidDate ? `Lunas (${s.paidDate})` : (s.busId ? 'Belum Lunas' : '-');
+                const kamarText = s.roomNo ? `Kamar ${s.roomNo}` : 'Belum Ada Kamar';
+                csv += `${idx + 1};${escapeCSV(s.name)};${escapeCSV(s.gender || '-')};${escapeCSV(s.class || '-')};${escapeCSV(bisText)};${escapeCSV(seatText)};${escapeCSV(lunasText)};${escapeCSV(kamarText)};${escapeCSV(s.kaosSize || '-')}\n`;
+            });
+            const filename = `Pencarian_Siswa_${(lastGlobalSearchKeyword || 'Semua').replace(/[^a-zA-Z0-9]/g, '_')}.csv`;
+            downloadCSV(filename, csv);
+            showToast("Hasil pencarian berhasil diunduh.", "success");
+        }
+
+        document.addEventListener('click', function(e) {
+            const searchArea = document.getElementById('dashboard-global-search-area');
+            if (searchArea && !searchArea.contains(e.target)) {
+                closeGlobalSearchResults();
+            }
+        });
 
         // ============================================================
         // BUS SELECTOR & NAVIGATION RENDERING
