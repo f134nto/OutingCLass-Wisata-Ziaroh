@@ -47,6 +47,19 @@
         }
     </script>
 
+    <!-- DATA TERSIMPAN DALAM FILE (PORTABLE UNTUK SEMUA KOMPUTER & OFFLINE) -->
+    <script id="embedded-app-data-script">
+        window.EMBEDDED_APP_DATA = {
+            participants: [],
+            hotelRooms: [],
+            kaosData: [],
+            pendampingData: [],
+            siswaBelumBis: [],
+            settings: {},
+            savedAt: null
+        };
+    </script>
+
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -212,26 +225,51 @@
             <!-- Header Content -->
             <div class="relative z-10 p-6 sm:p-8 md:p-10">
                 
-                <!-- Top Badges & Multi-PC Controls -->
+                <!-- Top Badges & Portable Save Controls -->
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 dark-glass text-xs font-semibold text-indigo-200 border border-white/10 tracking-wide">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        PANITIA OUTING CLASS WISATA ZIARAH
+                    <div class="flex items-center gap-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 dark-glass text-xs font-semibold text-indigo-200 border border-white/10 tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            PANITIA OUTING CLASS WISATA ZIARAH
+                        </div>
+                    </div>
+
+                    <!-- KONTROL SIMPAN DATA PORTABLE (BEBAS HILANG DI KOMPUTER LAIN) -->
+                    <div class="flex items-center flex-wrap gap-2.5">
+                        <!-- Tombol Simpan File Aplikasi -->
+                        <button 
+                            id="btn-simpan-data"
+                            type="button"
+                            onclick="saveDataNow()" 
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 border border-emerald-400/40 transition-all transform active:scale-95 cursor-pointer"
+                            title="Simpan seluruh data input dan perubahan terbaru"
+                        >
+                            <i class="fa-solid fa-floppy-disk text-sm sm:text-base"></i>
+                            <span id="text-simpan-btn">Simpan Data</span>
+                            <span id="badge-unsaved-changes" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 font-extrabold text-[10px] animate-pulse">
+                                Data Baru!
+                            </span>
+                        </button>
+
+                        <!-- Tombol Cadangan Data (JSON) -->
+                        <button 
+                            type="button"
+                            onclick="openBackupModal()" 
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white font-semibold text-xs border border-white/15 transition-all shadow-md backdrop-blur-md cursor-pointer"
+                            title="Cadangkan atau Pulihkan Data (JSON)"
+                        >
+                            <i class="fa-solid fa-database text-xs text-indigo-300"></i>
+                            <span>Cadangan Data</span>
+                        </button>
                     </div>
 
                     <!-- Multi-PC Sync & Login Controls (Disembunyikan) -->
                     <div id="multi-pc-header-controls" class="hidden" style="display: none !important;">
-                        <!-- Status Sinkronisasi Server Pusat -->
-                        <button onclick="openSyncModal()" id="sync-status-btn" class="hidden" style="display: none !important;" title="Pengaturan Sinkronisasi PC">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span id="sync-status-text"><i class="fa-solid fa-network-wired mr-1"></i> Multi-PC: Server Lokal</span>
+                        <button onclick="openSyncModal()" id="sync-status-btn" class="hidden" style="display: none !important;">
+                            <span id="sync-status-text">Multi-PC</span>
                         </button>
-
-                        <!-- Profil Operator Login -->
-                        <button onclick="openLoginModal()" class="hidden" style="display: none !important;" title="Ganti Profil PC">
-                            <i class="fa-solid fa-desktop text-indigo-300"></i>
-                            <span id="operator-badge-text">PC 1 (Admin Utama)</span>
-                            <i class="fa-solid fa-repeat text-[10px] text-indigo-300 ml-0.5"></i>
+                        <button onclick="openLoginModal()" class="hidden" style="display: none !important;">
+                            <span id="operator-badge-text">PC 1</span>
                         </button>
                     </div>
                 </div>
@@ -2140,6 +2178,110 @@
         </div>
     </div>
 
+    <!-- FLOATING UNSAVED CHANGES ALERT -->
+    <div id="floating-unsaved-alert" class="hidden fixed bottom-6 right-6 z-40 max-w-sm bg-slate-950/95 backdrop-blur-md border border-amber-500/60 text-white p-4 rounded-3xl shadow-2xl flex items-center gap-3.5 transition-all duration-300">
+        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg shrink-0 border border-amber-500/40 animate-pulse">
+            <i class="fa-solid fa-floppy-disk"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+            <div class="text-xs font-black text-amber-400 uppercase tracking-wider">Perubahan Belum Disimpan</div>
+            <div class="text-[11px] text-slate-300 leading-snug mt-0.5">Klik untuk simpan ke file agar data tidak hilang di komputer lain.</div>
+        </div>
+        <button type="button" onclick="saveDataNow()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs shadow-lg shadow-emerald-950/40 shrink-0 whitespace-nowrap cursor-pointer transition transform active:scale-95">
+            Simpan File
+        </button>
+    </div>
+
+    <!-- MODAL CADANGAN & SIMPAN FILE MULTI-KOMPUTER -->
+    <div id="backup-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-md hidden z-50 flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-6 sm:p-8 transform scale-95 transition-transform duration-300 mx-4 border border-slate-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-5 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg border border-emerald-200">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900 leading-tight">Pusat Simpan & Cadangan Data</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Agar data tetap utuh & aman saat dibuka di komputer/laptop lain</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModalById('backup-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Card Status Data Saat Ini -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 mb-5">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+                    <span>STATUS DATA APLIKASI:</span>
+                    <span id="backup-modal-last-saved" class="text-indigo-600 font-semibold">-</span>
+                </div>
+                <div id="backup-modal-summary" class="text-xs text-slate-600 leading-relaxed font-medium">
+                    Memuat ringkasan data...
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Opsi 1: Simpan File HTML Aplikasi (Utama & Rekomendasi) -->
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/80 to-teal-50/80 border border-emerald-200">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0 shadow-md">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-emerald-950">1. Simpan File Aplikasi (Bawa ke Komputer Lain)</h4>
+                            <p class="text-xs text-emerald-800/90 mt-1 leading-relaxed">
+                                Seluruh data siswa, bis, kamar hotel & kaos akan ditanam ke dalam file HTML ini. Buka file hasil simpan di laptop/PC panitia lain — data 100% langsung muncul otomatis!
+                            </p>
+                            <button type="button" onclick="saveApplicationToFile(); closeModalById('backup-modal');" class="mt-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-md shadow-emerald-900/30 flex items-center gap-2 cursor-pointer transition transform active:scale-95">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Simpan File Aplikasi Sekarang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opsi 2: Cadangan & Pulihkan File JSON (Kirim via WhatsApp) -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm shrink-0 shadow-md">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-slate-900">2. File Cadangan Ringan (Format JSON)</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Format data cadangan berukuran sangat kecil (< 500 KB), sangat mudah dikirim via WhatsApp ke panitia lain untuk dipulihkan.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer transition">
+                                    <i class="fa-solid fa-download"></i> Unduh File JSON
+                                </button>
+                                <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs border border-slate-300 shadow-sm flex items-center gap-1.5 cursor-pointer transition">
+                                    <i class="fa-solid fa-upload text-indigo-600"></i> Pulihkan dari JSON
+                                    <input type="file" id="input-restore-json-modal" accept=".json" class="hidden" onchange="if(this.files[0]) { importBackupJSON(event); this.value = ''; }">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Petunjuk Praktis -->
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed flex items-start gap-2.5">
+                    <i class="fa-solid fa-lightbulb text-amber-600 text-sm mt-0.5 shrink-0"></i>
+                    <div>
+                        <b>Tips Panitia:</b> Setiap kali selesai mengubah kursi, menambah siswa, atau mengatur kamar, klik <b>Simpan File Aplikasi</b> sebelum meng-copy file ke flashdisk atau mengirimnya ke laptop lain.
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-5 border-t border-slate-100 mt-5">
+                <button type="button" onclick="closeModalById('backup-modal')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ============================================================
         // GLOBAL STATE & DATA STORAGE
@@ -2180,21 +2322,204 @@
             }
         }
 
+        // ============================================================
+        // LOAD DATA LOCALSTORAGE & EMBEDDED
+        // ============================================================
         const savedData = safeLoadJSON('busZiarahDataV6');
-        if (savedData) participants = savedData;
+        if (savedData && savedData.length > 0) participants = savedData;
 
         const savedHotel = safeLoadJSON('hotelRoomsDataV1');
-        if (savedHotel) hotelRooms = savedHotel;
+        if (savedHotel && savedHotel.length > 0) hotelRooms = savedHotel;
 
         const savedKaos = safeLoadJSON('kaosDataV1');
-        if (savedKaos) kaosData = savedKaos;
+        if (savedKaos && savedKaos.length > 0) kaosData = savedKaos;
 
         const savedPendamping = safeLoadJSON('pendampingDataV1');
-        if (savedPendamping) pendampingData = savedPendamping;
+        if (savedPendamping && savedPendamping.length > 0) pendampingData = savedPendamping;
 
         const savedSiswaBelumBis = safeLoadJSON('siswaBelumBisDataV1');
-        if (savedSiswaBelumBis) siswaBelumBis = savedSiswaBelumBis;
+        if (savedSiswaBelumBis && savedSiswaBelumBis.length > 0) siswaBelumBis = savedSiswaBelumBis;
 
+        // Jika dibuka di komputer lain dan LocalStorage kosong, muat data yang tertanam di file (jika ada)
+        if ((!participants || participants.length === 0) && window.EMBEDDED_APP_DATA) {
+            try {
+                const emb = window.EMBEDDED_APP_DATA;
+                if (Array.isArray(emb.participants) && emb.participants.length > 0) participants = emb.participants;
+                if (Array.isArray(emb.hotelRooms) && emb.hotelRooms.length > 0) hotelRooms = emb.hotelRooms;
+                if (Array.isArray(emb.kaosData) && emb.kaosData.length > 0) kaosData = emb.kaosData;
+                if (Array.isArray(emb.pendampingData) && emb.pendampingData.length > 0) pendampingData = emb.pendampingData;
+                if (Array.isArray(emb.siswaBelumBis) && emb.siswaBelumBis.length > 0) siswaBelumBis = emb.siswaBelumBis;
+
+                if (participants.length > 0) localStorage.setItem('busZiarahDataV6', JSON.stringify(participants));
+                if (hotelRooms.length > 0) localStorage.setItem('hotelRoomsDataV1', JSON.stringify(hotelRooms));
+                if (kaosData.length > 0) localStorage.setItem('kaosDataV1', JSON.stringify(kaosData));
+                if (pendampingData.length > 0) localStorage.setItem('pendampingDataV1', JSON.stringify(pendampingData));
+                if (siswaBelumBis.length > 0) localStorage.setItem('siswaBelumBisDataV1', JSON.stringify(siswaBelumBis));
+
+                if (emb.settings) {
+                    if (emb.settings.waBendaharaPhone) localStorage.setItem('wa_bendahara_phone', emb.settings.waBendaharaPhone);
+                    if (emb.settings.waBendaharaName) localStorage.setItem('wa_bendahara_name', emb.settings.waBendaharaName);
+                    if (emb.settings.waGroupName) localStorage.setItem('wa_group_name', emb.settings.waGroupName);
+                    if (emb.settings.waGroupLink) localStorage.setItem('wa_group_link', emb.settings.waGroupLink);
+                    if (emb.settings.waAutoOpen !== undefined) localStorage.setItem('wa_auto_open', emb.settings.waAutoOpen ? 'true' : 'false');
+                }
+            } catch (e) {
+                console.warn("Gagal inisialisasi embedded data:", e);
+            }
+        }
+
+        // ============================================================
+        // FITUR SIMPAN DATA & CADANGAN PORTABLE
+        // ============================================================
+        let hasUnsavedChanges = false;
+
+        function notifyDataChanged(source) {
+            hasUnsavedChanges = true;
+            updateSaveUI();
+        }
+
+        function updateSaveUI() {
+            const btn = document.getElementById('btn-simpan-data') || document.getElementById('btn-save-portable-html');
+            const textBtn = document.getElementById('text-simpan-btn');
+            const badge = document.getElementById('badge-unsaved-changes');
+            const floating = document.getElementById('floating-unsaved-alert');
+            
+            if (hasUnsavedChanges) {
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.className = "px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 font-extrabold text-[10px] animate-pulse";
+                    badge.innerText = 'Ada Data Baru!';
+                }
+                if (btn) {
+                    btn.classList.add('animate-pulse');
+                    btn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-amber-950/40 border border-amber-300/40 transition-all transform active:scale-95 cursor-pointer animate-pulse";
+                }
+                if (textBtn) {
+                    textBtn.innerText = "Simpan Data";
+                }
+                if (floating) {
+                    floating.classList.remove('hidden');
+                }
+            } else {
+                if (btn) {
+                    btn.classList.remove('animate-pulse');
+                    btn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 border border-emerald-400/40 transition-all transform active:scale-95 cursor-pointer";
+                }
+                if (floating) {
+                    floating.classList.add('hidden');
+                }
+            }
+        }
+
+        function updateFileSaveStatusUI() {
+            updateSaveUI();
+        }
+
+        function saveDataNow() {
+            try {
+                saveToLocalStorage();
+                saveHotelToLocalStorage();
+                saveKaosToLocalStorage();
+                savePendampingToLocalStorage();
+                saveSiswaBelumBisToLocalStorage();
+                
+                hasUnsavedChanges = false;
+                
+                const now = new Date();
+                const timeStr = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2) + ':' + ('0' + now.getSeconds()).slice(-2);
+                
+                const btn = document.getElementById('btn-simpan-data') || document.getElementById('btn-save-portable-html');
+                const textBtn = document.getElementById('text-simpan-btn');
+                const badge = document.getElementById('badge-unsaved-changes');
+                
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.className = "px-2 py-0.5 rounded-full bg-emerald-300 text-emerald-950 font-extrabold text-[10px]";
+                    badge.innerText = 'Tersimpan ' + timeStr;
+                }
+                if (textBtn) {
+                    textBtn.innerText = "Data Tersimpan";
+                }
+                if (btn) {
+                    btn.classList.remove('animate-pulse');
+                    btn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 border border-emerald-400/40 transition-all transform active:scale-95 cursor-pointer";
+                }
+                
+                const floating = document.getElementById('floating-unsaved-alert');
+                if (floating) floating.classList.add('hidden');
+                
+                showToast("Data baru berhasil disimpan!", "success");
+            } catch (e) {
+                showToast("Gagal simpan data: " + e.message, "error");
+            }
+        }
+        function openBackupModal() {
+            const summaryEl = document.getElementById('backup-modal-summary');
+            if (summaryEl) {
+                const totalP = (participants || []).length;
+                const totalBelum = (siswaBelumBis || []).length;
+                const totalK = (hotelRooms || []).reduce(function(acc, r) { return acc + (r.occupants ? r.occupants.length : 0); }, 0);
+                const totalKaos = (kaosData || []).length;
+                summaryEl.innerHTML = '<b>' + totalP + '</b> Siswa di Bis &bull; <b>' + totalBelum + '</b> Belum Ada Bis &bull; <b>' + totalK + '</b> Penghuni Kamar Hotel &bull; <b>' + totalKaos + '</b> Data Kaos';
+            }
+            openModal('backup-modal');
+        }
+
+        function saveApplicationToFile() {
+            try {
+                saveDataNow();
+                const payload = {
+                    participants: participants || [],
+                    hotelRooms: hotelRooms || [],
+                    kaosData: kaosData || [],
+                    pendampingData: pendampingData || [],
+                    siswaBelumBis: siswaBelumBis || [],
+                    settings: {
+                        waBendaharaPhone: localStorage.getItem('wa_bendahara_phone') || '',
+                        waBendaharaName: typeof getWABendaharaName === 'function' ? getWABendaharaName() : (localStorage.getItem('wa_bendahara_name') || ''),
+                        waGroupName: typeof getWAGroupName === 'function' ? getWAGroupName() : (localStorage.getItem('wa_group_name') || ''),
+                        waGroupLink: typeof getWAGroupLink === 'function' ? getWAGroupLink() : (localStorage.getItem('wa_group_link') || ''),
+                        waAutoOpen: localStorage.getItem('wa_auto_open') === 'true'
+                    }
+                };
+
+                const jsonStr = JSON.stringify(payload).split('</' + 'script>').join('<\\/' + 'script>');
+                let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+                const regex = new RegExp('<script id="embedded-app-data-script">[\\s\\S]*?<\\/script>', 'i');
+                const newTag = '<script id="embedded-app-data-script">\nwindow.EMBEDDED_APP_DATA = ' + jsonStr + ';\n</' + 'script>';
+
+                if (regex.test(html)) {
+                    html = html.replace(regex, function() { return newTag; });
+                } else {
+                    html = html.replace(/<\/head>/i, function() { return newTag + '\n</head>'; });
+                }
+
+                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Aplikasi_Manajemen_Ziarah_Bus.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function() { URL.revokeObjectURL(url); }, 3000);
+
+                hasUnsavedChanges = false;
+                updateSaveUI();
+                showToast("File HTML aplikasi berhasil disimpan dengan seluruh data terbaru!", "success");
+            } catch (e) {
+                showToast("Gagal menyimpan file HTML: " + e.message, "error");
+            }
+        }
+
+        window.addEventListener('beforeunload', function(e) {
+            if (hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = 'Perhatian: Ada perubahan data yang belum disimpan. Simpan sebelum menutup agar data tidak hilang.';
+                return e.returnValue;
+            }
+        });
         // ============================================================
         // CSV ESCAPE HELPER
         // ============================================================
@@ -4073,6 +4398,7 @@
                 showToast("Gagal menyimpan data kaos! Storage penuh.", "error");
             }
             broadcastMultiPCSync("Data Ukuran Kaos");
+            if (typeof notifyDataChanged === "function") notifyDataChanged("kaos");
         }
 
         // ============================================================
@@ -4664,6 +4990,7 @@
                 showToast("Gagal menyimpan data! Penyimpanan penuh.", "error");
             }
             broadcastMultiPCSync("Data Siswa Belum Masuk BIS");
+            if (typeof notifyDataChanged === "function") notifyDataChanged("siswaBelumBis");
         }
 
         function getEmptySeatsForBus(busId) {
@@ -5995,6 +6322,7 @@
                 showToast("Gagal menyimpan data! Storage mungkin penuh.", "error");
             }
             broadcastMultiPCSync("Data Siswa & Kursi");
+            if (typeof notifyDataChanged === "function") notifyDataChanged("participants");
         }
 
         function saveHotelToLocalStorage() {
@@ -6005,6 +6333,7 @@
                 showToast("Gagal menyimpan data hotel! Storage mungkin penuh.", "error");
             }
             broadcastMultiPCSync("Data Kamar Hotel");
+            if (typeof notifyDataChanged === "function") notifyDataChanged("hotel");
         }
 
         function savePendampingToLocalStorage() {
@@ -6015,6 +6344,7 @@
                 showToast("Gagal menyimpan data pendamping! Storage mungkin penuh.", "error");
             }
             broadcastMultiPCSync("Data Pendamping");
+            if (typeof notifyDataChanged === "function") notifyDataChanged("pendamping");
         }
 
         // ============================================================
@@ -7522,18 +7852,26 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
             } else if (activeViewMode === 'global') {
                 renderRekapGlobal();
             }
+            if (typeof updateFileSaveStatusUI === "function") updateFileSaveStatusUI();
         }
 
         function exportBackupJSON() {
             const backupObj = {
                 app: "Manajemen Ziarah Wisata Banyumas-Malang",
                 exportedAt: new Date().toISOString(),
-                exportedBy: currentOperator.name,
+                exportedBy: (typeof currentOperator !== 'undefined' && currentOperator && currentOperator.name) ? currentOperator.name : "Panitia",
                 participants: participants,
                 hotelRooms: hotelRooms,
                 kaosData: kaosData,
                 pendampingData: pendampingData,
-                siswaBelumBis: siswaBelumBis
+                siswaBelumBis: siswaBelumBis,
+                settings: {
+                    waBendaharaPhone: localStorage.getItem('wa_bendahara_phone') || '',
+                    waBendaharaName: typeof getWABendaharaName === 'function' ? getWABendaharaName() : (localStorage.getItem('wa_bendahara_name') || ''),
+                    waGroupName: typeof getWAGroupName === 'function' ? getWAGroupName() : (localStorage.getItem('wa_group_name') || ''),
+                    waGroupLink: typeof getWAGroupLink === 'function' ? getWAGroupLink() : (localStorage.getItem('wa_group_link') || ''),
+                    waAutoOpen: localStorage.getItem('wa_auto_open') === 'true'
+                }
             };
             const jsonStr = JSON.stringify(backupObj, null, 2);
             const blob = new Blob([jsonStr], { type: 'application/json' });
@@ -7560,6 +7898,8 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                         applyIncomingData(data, "Impor Cadangan", false);
                         broadcastMultiPCSync("Impor Cadangan JSON");
                         showToast("Data cadangan berhasil dipulihkan & disinkronkan!", "success");
+                        if (typeof closeModalById === "function") closeModalById("backup-modal");
+                        if (typeof notifyDataChanged === "function") notifyDataChanged("import");
                     } else {
                         showToast("Format file cadangan tidak valid!", "error");
                     }
@@ -7575,6 +7915,7 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
         // APPLICATION INITIALIZATION
         // ============================================================
         window.onload = async () => {
+            if (typeof updateFileSaveStatusUI === "function") updateFileSaveStatusUI();
             initOperatorSession();
             
             // Inisialisasi default nomor WA Bendahara (+62 857-4342-4187)
