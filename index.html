@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -234,15 +234,33 @@
                         </div>
                     </div>
 
-                    <!-- KONTROL SIMPAN DATA PORTABLE (BEBAS HILANG DI KOMPUTER LAIN) -->
-                    <div class="flex items-center flex-wrap gap-2.5">
-                        <!-- Tombol Simpan File Aplikasi -->
+                    <!-- KONTROL SIMPAN & SINKRONISASI ANTAR KOMPUTER (ANTI-BOCOR) -->
+                    <div class="flex items-center flex-wrap gap-2">
+                        <!-- Status Cloud Live Pill -->
+                        <div id="cloud-sync-pill" onclick="openBackupModal()" class="inline-flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer transition backdrop-blur-md" title="Status koneksi sinkronisasi antar komputer (Klik untuk detail & tarik data)">
+                            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="cloud-sync-label">Menghubungkan Cloud...</span>
+                        </div>
+
+                        <!-- Tombol Tarik Data dari Komputer Input (Cloud) -->
+                        <button 
+                            id="btn-pull-cloud"
+                            type="button"
+                            onclick="pullDataFromCloudNow(true)" 
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-sky-600/90 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-sky-950/40 border border-sky-400/40 transition-all transform active:scale-95 cursor-pointer"
+                            title="Tarik data terbaru dari Cloud / komputer yang digunakan untuk input data"
+                        >
+                            <i id="icon-pull-cloud" class="fa-solid fa-cloud-arrow-down text-sm"></i>
+                            <span>Tarik Data</span>
+                        </button>
+
+                        <!-- Tombol Simpan Data Input -->
                         <button 
                             id="btn-simpan-data"
                             type="button"
                             onclick="saveDataNow()" 
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 border border-emerald-400/40 transition-all transform active:scale-95 cursor-pointer"
-                            title="Simpan seluruh data input dan perubahan terbaru"
+                            title="Simpan seluruh data input dan perubahan terbaru ke komputer ini & Cloud"
                         >
                             <i class="fa-solid fa-floppy-disk text-sm sm:text-base"></i>
                             <span id="text-simpan-btn">Simpan Data</span>
@@ -251,15 +269,15 @@
                             </span>
                         </button>
 
-                        <!-- Tombol Cadangan Data (JSON) -->
+                        <!-- Tombol Cadangan Data (JSON / File) -->
                         <button 
                             type="button"
                             onclick="openBackupModal()" 
                             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white font-semibold text-xs border border-white/15 transition-all shadow-md backdrop-blur-md cursor-pointer"
-                            title="Cadangkan atau Pulihkan Data (JSON)"
+                            title="Pusat Sinkronisasi Cloud, Tarik/Kirim Data, dan Cadangan File (JSON/HTML)"
                         >
                             <i class="fa-solid fa-database text-xs text-indigo-300"></i>
-                            <span>Cadangan Data</span>
+                            <span>Cadangan</span>
                         </button>
                     </div>
 
@@ -2192,17 +2210,17 @@
         </button>
     </div>
 
-    <!-- MODAL CADANGAN & SIMPAN FILE MULTI-KOMPUTER -->
+    <!-- MODAL CADANGAN & SINKRONISASI ANTAR KOMPUTER -->
     <div id="backup-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-md hidden z-50 flex items-center justify-center opacity-0 transition-opacity duration-300">
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-6 sm:p-8 transform scale-95 transition-transform duration-300 mx-4 border border-slate-100 max-h-[90vh] overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xl p-6 sm:p-8 transform scale-95 transition-transform duration-300 mx-4 border border-slate-100 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-5 pb-4 border-b border-slate-100">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg border border-emerald-200">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <div class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg border border-sky-200">
+                        <i class="fa-solid fa-arrows-rotate"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-black text-slate-900 leading-tight">Pusat Simpan & Cadangan Data</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Agar data tetap utuh & aman saat dibuka di komputer/laptop lain</p>
+                        <h3 class="text-lg font-black text-slate-900 leading-tight">Pusat Tarik Data & Cadangan Multi-Komputer</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Tarik data dari komputer input data, kirim ke Cloud, atau cadangkan file</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeModalById('backup-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition">
@@ -2210,47 +2228,58 @@
                 </button>
             </div>
 
-            <!-- Card Status Data Saat Ini -->
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 mb-5">
-                <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
-                    <span>STATUS DATA APLIKASI:</span>
-                    <span id="backup-modal-last-saved" class="text-indigo-600 font-semibold">-</span>
+            <!-- Card Perbandingan Data Lokal vs Cloud -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90">
+                    <div class="text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">DATA DI KOMPUTER INI (LOKAL)</div>
+                    <div id="backup-modal-summary" class="text-xs text-slate-700 leading-relaxed font-semibold">
+                        Memuat data lokal...
+                    </div>
+                    <div id="backup-modal-last-saved" class="text-[11px] text-slate-400 mt-1.5">-</div>
                 </div>
-                <div id="backup-modal-summary" class="text-xs text-slate-600 leading-relaxed font-medium">
-                    Memuat ringkasan data...
+                <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200">
+                    <div class="text-[10px] font-black text-sky-700 uppercase tracking-wider mb-1">DATA DI CLOUD (KOMPUTER INPUT)</div>
+                    <div id="backup-modal-cloud-summary" class="text-xs text-sky-900 leading-relaxed font-semibold">
+                        Mengecek data di Cloud...
+                    </div>
+                    <div id="backup-modal-cloud-time" class="text-[11px] text-sky-700/80 mt-1.5">-</div>
                 </div>
             </div>
 
             <div class="space-y-4">
-                <!-- Opsi 1: Simpan File HTML Aplikasi (Utama & Rekomendasi) -->
-                <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/80 to-teal-50/80 border border-emerald-200">
+                <!-- Opsi 1: Tarik & Kirim Data Cloud (Online Antar Komputer) -->
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50/90 to-indigo-50/70 border border-sky-200">
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0 shadow-md">
-                            <i class="fa-solid fa-file-arrow-down"></i>
+                        <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center text-sm shrink-0 shadow-md">
+                            <i class="fa-solid fa-cloud"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h4 class="text-sm font-bold text-emerald-950">1. Simpan File Aplikasi (Bawa ke Komputer Lain)</h4>
-                            <p class="text-xs text-emerald-800/90 mt-1 leading-relaxed">
-                                Seluruh data siswa, bis, kamar hotel & kaos akan ditanam ke dalam file HTML ini. Buka file hasil simpan di laptop/PC panitia lain — data 100% langsung muncul otomatis!
+                            <h4 class="text-sm font-bold text-slate-900">1. Sinkronisasi Cloud Antar Komputer (Otomatis Aman)</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Komputer lain yang datanya kosong <b>tidak akan bisa menghapus</b> data di Cloud. Gunakan tombol di bawah untuk menarik data dari komputer input atau mengirim data dari komputer ini ke Cloud:
                             </p>
-                            <button type="button" onclick="saveApplicationToFile(); closeModalById('backup-modal');" class="mt-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-md shadow-emerald-900/30 flex items-center gap-2 cursor-pointer transition transform active:scale-95">
-                                <i class="fa-solid fa-floppy-disk"></i>
-                                <span>Simpan File Aplikasi Sekarang</span>
-                            </button>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <button type="button" onclick="pullDataFromCloudNow(true)" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer transition">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data dari Cloud
+                                </button>
+                                <button type="button" onclick="pushLocalToCloudNow()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer transition">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Kirim Data PC Ini ke Cloud
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Opsi 2: Cadangan & Pulihkan File JSON (Kirim via WhatsApp) -->
+                <!-- Opsi 2: File Cadangan JSON & Snapshot Recovery -->
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
                     <div class="flex items-start gap-3">
                         <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm shrink-0 shadow-md">
                             <i class="fa-solid fa-file-lines"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h4 class="text-sm font-bold text-slate-900">2. File Cadangan Ringan (Format JSON)</h4>
+                            <h4 class="text-sm font-bold text-slate-900">2. Transfer File JSON (Untuk Komputer Tanpa Internet / Backup)</h4>
                             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                                Format data cadangan berukuran sangat kecil (< 500 KB), sangat mudah dikirim via WhatsApp ke panitia lain untuk dipulihkan.
+                                Unduh file cadangan dari komputer input data (&lt; 500 KB), kirim lewat WA/Flashdisk, lalu klik <b>Pulihkan dari JSON</b> di komputer lain.
                             </p>
                             <div class="flex flex-wrap gap-2 mt-3">
                                 <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer transition">
@@ -2260,16 +2289,30 @@
                                     <i class="fa-solid fa-upload text-indigo-600"></i> Pulihkan dari JSON
                                     <input type="file" id="input-restore-json-modal" accept=".json" class="hidden" onchange="if(this.files[0]) { importBackupJSON(event); this.value = ''; }">
                                 </label>
+                                <button type="button" onclick="restoreAutoSnapshot()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs border border-amber-300 shadow-sm flex items-center gap-1.5 cursor-pointer transition" title="Pulihkan data lokal sebelum sinkronisasi terakhir jika ada yang tertimpa">
+                                    <i class="fa-solid fa-clock-rotate-left"></i> Pulihkan Snapshot Terakhir
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Petunjuk Praktis -->
-                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed flex items-start gap-2.5">
-                    <i class="fa-solid fa-lightbulb text-amber-600 text-sm mt-0.5 shrink-0"></i>
-                    <div>
-                        <b>Tips Panitia:</b> Setiap kali selesai mengubah kursi, menambah siswa, atau mengatur kamar, klik <b>Simpan File Aplikasi</b> sebelum meng-copy file ke flashdisk atau mengirimnya ke laptop lain.
+                <!-- Opsi 3: Simpan File HTML Aplikasi Beserta Datanya (Offline Flashdisk) -->
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/80 to-teal-50/80 border border-emerald-200">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0 shadow-md">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-emerald-950">3. Unduh File Aplikasi Beserta Datanya (.html)</h4>
+                            <p class="text-xs text-emerald-800/90 mt-1 leading-relaxed">
+                                Menanam seluruh data langsung ke dalam file HTML sehingga saat dibuka di komputer lain tanpa internet, datanya tetap langsung muncul.
+                            </p>
+                            <button type="button" onclick="saveApplicationToFile(); closeModalById('backup-modal');" class="mt-3 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-sm flex items-center gap-2 cursor-pointer transition">
+                                <i class="fa-solid fa-file-export"></i>
+                                <span>Unduh HTML + Data</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2369,13 +2412,143 @@
         }
 
         // ============================================================
-        // FITUR SIMPAN DATA & CADANGAN PORTABLE
+        // FITUR SIMPAN DATA, SNAPSHOT ANTI-HILANG & CADANGAN MULTI-KOMPUTER
         // ============================================================
         let hasUnsavedChanges = false;
+        let hasUserModifiedLocalData = false;
+        let suppressCloudBroadcast = false;
+        let cloudBroadcastTimer = null;
+        let isInitialCloudCheckDone = false;
+        let lastKnownCloudCount = -1;
+        let lastCloudMeta = { count: 0, participantsCount: 0, hotelCount: 0, kaosCount: 0, belumBisCount: 0, pendampingCount: 0, updatedAt: null, updatedBy: null, state: 'connecting' };
+
+        function getDeviceClientId() {
+            let id = localStorage.getItem('ziarah_device_id');
+            if (!id) {
+                id = 'DEV_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+                try { localStorage.setItem('ziarah_device_id', id); } catch (e) {}
+            }
+            return id;
+        }
+
+        function getDatasetCount(d) {
+            if (!d || typeof d !== 'object') return 0;
+            return (Array.isArray(d.participants) ? d.participants.length : 0) +
+                   (Array.isArray(d.hotelRooms) ? d.hotelRooms.length : 0) +
+                   (Array.isArray(d.kaosData) ? d.kaosData.length : 0) +
+                   (Array.isArray(d.pendampingData) ? d.pendampingData.length : 0) +
+                   (Array.isArray(d.siswaBelumBis) ? d.siswaBelumBis.length : 0);
+        }
+
+        function getLocalDatasetCount() {
+            return getDatasetCount({
+                participants: participants,
+                hotelRooms: hotelRooms,
+                kaosData: kaosData,
+                pendampingData: pendampingData,
+                siswaBelumBis: siswaBelumBis
+            });
+        }
+
+        function saveLocalRecoverySnapshot(reason = 'auto') {
+            try {
+                const count = getLocalDatasetCount();
+                if (count === 0) return;
+                const snapshot = {
+                    savedAt: new Date().toISOString(),
+                    reason: reason,
+                    participants: participants,
+                    hotelRooms: hotelRooms,
+                    kaosData: kaosData,
+                    pendampingData: pendampingData,
+                    siswaBelumBis: siswaBelumBis
+                };
+                localStorage.setItem('ziarah_auto_snapshot_v1', JSON.stringify(snapshot));
+            } catch (e) {}
+        }
+
+        function restoreAutoSnapshot() {
+            try {
+                const raw = localStorage.getItem('ziarah_auto_snapshot_v1');
+                if (!raw) {
+                    showToast("Belum ada snapshot cadangan sebelumnya di komputer ini.", "warning");
+                    return;
+                }
+                const snap = JSON.parse(raw);
+                const snapCount = getDatasetCount(snap);
+                if (snapCount === 0) {
+                    showToast("Snapshot cadangan kosong.", "warning");
+                    return;
+                }
+                const timeText = snap.savedAt ? new Date(snap.savedAt).toLocaleString('id-ID') : '-';
+                if (!confirm(`Pulihkan data snapshot dari ${timeText} (${(snap.participants || []).length} siswa di bis, ${(snap.kaosData || []).length} kaos)?`)) {
+                    return;
+                }
+                applyIncomingData(snap, "Snapshot Lokal", false, true);
+                hasUserModifiedLocalData = true;
+                notifyDataChanged("snapshot");
+                closeModalById('backup-modal');
+                showToast("Snapshot data berhasil dipulihkan! Klik Simpan Data untuk sinkron ke Cloud.", "success");
+            } catch (e) {
+                showToast("Gagal membaca snapshot: " + e.message, "error");
+            }
+        }
 
         function notifyDataChanged(source) {
             hasUnsavedChanges = true;
+            hasUserModifiedLocalData = true;
+            try {
+                localStorage.setItem('ziarah_last_saved_time', new Date().toISOString());
+            } catch (e) {}
             updateSaveUI();
+        }
+
+        function updateCloudPillUI() {
+            const dot = document.getElementById('cloud-sync-dot');
+            const label = document.getElementById('cloud-sync-label');
+            const cloudSummary = document.getElementById('backup-modal-cloud-summary');
+            const cloudTime = document.getElementById('backup-modal-cloud-time');
+            const localLastSaved = document.getElementById('backup-modal-last-saved');
+
+            if (localLastSaved) {
+                const lastTime = localStorage.getItem('ziarah_last_saved_time');
+                localLastSaved.innerText = lastTime ? ('Terakhir diubah: ' + new Date(lastTime).toLocaleString('id-ID')) : 'Belum ada catatan waktu ubah';
+            }
+
+            if (dot && label) {
+                if (lastCloudMeta.state === 'connected') {
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                    const pCount = lastCloudMeta.participantsCount || 0;
+                    label.innerText = `Cloud Aktif (${pCount} Siswa)`;
+                } else if (lastCloudMeta.state === 'syncing') {
+                    dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-ping';
+                    label.innerText = 'Menarik Cloud...';
+                } else if (lastCloudMeta.state === 'offline') {
+                    dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                    label.innerText = 'Cloud Offline';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                    label.innerText = 'Cek Cloud...';
+                }
+            }
+
+            if (cloudSummary) {
+                if (lastCloudMeta.state === 'connected') {
+                    cloudSummary.innerHTML = `<b>${lastCloudMeta.participantsCount}</b> Siswa di Bis &bull; <b>${lastCloudMeta.belumBisCount}</b> Belum Ada Bis &bull; <b>${lastCloudMeta.hotelCount}</b> Penghuni Kamar &bull; <b>${lastCloudMeta.kaosCount}</b> Data Kaos`;
+                } else if (lastCloudMeta.state === 'offline') {
+                    cloudSummary.innerHTML = `<span class="text-rose-600 font-bold">Gagal terhubung ke Cloud.</span> Pastikan internet aktif atau gunakan file JSON/HTML.`;
+                } else {
+                    cloudSummary.innerText = 'Sedang mengecek data di Cloud...';
+                }
+            }
+
+            if (cloudTime) {
+                if (lastCloudMeta.updatedAt) {
+                    cloudTime.innerText = `Update: ${new Date(lastCloudMeta.updatedAt).toLocaleString('id-ID')} (${lastCloudMeta.updatedBy || 'Panitia'})`;
+                } else {
+                    cloudTime.innerText = lastCloudMeta.state === 'connected' ? 'Cloud belum berisi data' : '-';
+                }
+            }
         }
 
         function updateSaveUI() {
@@ -2391,7 +2564,6 @@
                     badge.innerText = 'Ada Data Baru!';
                 }
                 if (btn) {
-                    btn.classList.add('animate-pulse');
                     btn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-amber-950/40 border border-amber-300/40 transition-all transform active:scale-95 cursor-pointer animate-pulse";
                 }
                 if (textBtn) {
@@ -2402,72 +2574,102 @@
                 }
             } else {
                 if (btn) {
-                    btn.classList.remove('animate-pulse');
                     btn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 border border-emerald-400/40 transition-all transform active:scale-95 cursor-pointer";
                 }
                 if (floating) {
                     floating.classList.add('hidden');
                 }
             }
+            updateCloudPillUI();
         }
 
         function updateFileSaveStatusUI() {
             updateSaveUI();
         }
 
-        function saveDataNow() {
+        function saveAllToLocalStorageOnly() {
+            localStorage.setItem('busZiarahDataV6', JSON.stringify(participants));
+            localStorage.setItem('hotelRoomsDataV1', JSON.stringify(hotelRooms));
+            localStorage.setItem('kaosDataV1', JSON.stringify(kaosData));
+            localStorage.setItem('pendampingDataV1', JSON.stringify(pendampingData));
+            localStorage.setItem('siswaBelumBisDataV1', JSON.stringify(siswaBelumBis));
+            localStorage.setItem('ziarah_last_saved_time', new Date().toISOString());
+        }
+
+        async function saveDataNow() {
             try {
-                saveToLocalStorage();
-                saveHotelToLocalStorage();
-                saveKaosToLocalStorage();
-                savePendampingToLocalStorage();
-                saveSiswaBelumBisToLocalStorage();
-                
+                // Cegah komputer kosong tanpa data menghapus data di Cloud secara tidak sengaja
+                const localCount = getLocalDatasetCount();
+                if (localCount === 0 && lastKnownCloudCount > 0) {
+                    showToast("Data di komputer ini masih kosong! Mengambil data dari Cloud agar data di Cloud tidak terhapus...", "warning");
+                    await pullDataFromCloudNow(true);
+                    return;
+                }
+
+                saveAllToLocalStorageOnly();
                 hasUnsavedChanges = false;
-                
+                hasUserModifiedLocalData = true;
+
+                // Kirim 1 kali sinkronisasi ke Cloud (tunggu hasilnya)
+                const cloudRes = await saveToSupabase(false);
+                if (serverSyncUrl && isServerConnected) {
+                    broadcastMultiPCSync("Simpan Data");
+                }
+
                 const now = new Date();
                 const timeStr = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2) + ':' + ('0' + now.getSeconds()).slice(-2);
-                
+
                 const btn = document.getElementById('btn-simpan-data') || document.getElementById('btn-save-portable-html');
                 const textBtn = document.getElementById('text-simpan-btn');
                 const badge = document.getElementById('badge-unsaved-changes');
-                
+
                 if (badge) {
                     badge.classList.remove('hidden');
                     badge.className = "px-2 py-0.5 rounded-full bg-emerald-300 text-emerald-950 font-extrabold text-[10px]";
-                    badge.innerText = 'Tersimpan ' + timeStr;
+                    badge.innerText = cloudRes && cloudRes.ok ? ('Tersimpan + Cloud ' + timeStr) : ('Lokal ' + timeStr);
                 }
                 if (textBtn) {
                     textBtn.innerText = "Data Tersimpan";
                 }
                 if (btn) {
-                    btn.classList.remove('animate-pulse');
                     btn.className = "inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 border border-emerald-400/40 transition-all transform active:scale-95 cursor-pointer";
                 }
-                
+
                 const floating = document.getElementById('floating-unsaved-alert');
                 if (floating) floating.classList.add('hidden');
-                
-                showToast("Data baru berhasil disimpan!", "success");
+
+                updateCloudPillUI();
+
+                if (cloudRes && cloudRes.ok) {
+                    showToast("Data berhasil disimpan di komputer ini & dikirim ke Cloud!", "success");
+                } else {
+                    showToast("Data tersimpan di komputer ini. (Cloud sedang offline/gagal: " + (cloudRes && cloudRes.error ? cloudRes.error : 'cek internet') + ")", "warning");
+                }
             } catch (e) {
                 showToast("Gagal simpan data: " + e.message, "error");
             }
         }
+
         function openBackupModal() {
             const summaryEl = document.getElementById('backup-modal-summary');
             if (summaryEl) {
                 const totalP = (participants || []).length;
                 const totalBelum = (siswaBelumBis || []).length;
-                const totalK = (hotelRooms || []).reduce(function(acc, r) { return acc + (r.occupants ? r.occupants.length : 0); }, 0);
+                const totalK = (hotelRooms || []).length;
                 const totalKaos = (kaosData || []).length;
-                summaryEl.innerHTML = '<b>' + totalP + '</b> Siswa di Bis &bull; <b>' + totalBelum + '</b> Belum Ada Bis &bull; <b>' + totalK + '</b> Penghuni Kamar Hotel &bull; <b>' + totalKaos + '</b> Data Kaos';
+                summaryEl.innerHTML = '<b>' + totalP + '</b> Siswa di Bis &bull; <b>' + totalBelum + '</b> Belum Ada Bis &bull; <b>' + totalK + '</b> Penghuni Kamar &bull; <b>' + totalKaos + '</b> Data Kaos';
             }
+            updateCloudPillUI();
             openModal('backup-modal');
+            // Sekalian refresh status data Cloud terbaru secara aman
+            if (typeof refreshCloudSummaryOnly === 'function') {
+                refreshCloudSummaryOnly();
+            }
         }
 
-        function saveApplicationToFile() {
+        async function saveApplicationToFile() {
             try {
-                saveDataNow();
+                saveAllToLocalStorageOnly();
                 const payload = {
                     participants: participants || [],
                     hotelRooms: hotelRooms || [],
@@ -2507,9 +2709,9 @@
 
                 hasUnsavedChanges = false;
                 updateSaveUI();
-                showToast("File HTML aplikasi berhasil disimpan dengan seluruh data terbaru!", "success");
+                showToast("File HTML aplikasi beserta datanya berhasil diunduh!", "success");
             } catch (e) {
-                showToast("Gagal menyimpan file HTML: " + e.message, "error");
+                showToast("Gagal mengunduh file HTML: " + e.message, "error");
             }
         }
 
@@ -7509,45 +7711,139 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
         }
 
         // ============================================================
-        // SUPABASE REALTIME CLOUD INTEGRATION
+        // SUPABASE REALTIME CLOUD INTEGRATION (ANTI-BOCOR + REST FALLBACK)
         // ============================================================
         const SUPABASE_PROJECT_URL = "https://cdkczgxjjbtwotzpecji.supabase.co";
         let supabaseClient = null;
         let supabaseAnonKey = localStorage.getItem('supabase_anon_key') || 'sb_publishable_GxmyfHUTPuXTeD4xO8M9-Q_sYzWeihv';
         let isSupabaseConnected = false;
+        let lastCloudUpdatedAtSeen = '';
+
+        function getSupabaseHeaders(extra = {}) {
+            return Object.assign({
+                'apikey': supabaseAnonKey,
+                'Authorization': 'Bearer ' + supabaseAnonKey,
+                'Content-Type': 'application/json'
+            }, extra);
+        }
+
+        async function supabaseReadMainRow() {
+            if (!supabaseAnonKey) throw new Error('Anon Key Supabase kosong');
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('ziarah_data')
+                        .select('*')
+                        .eq('id', 'main')
+                        .maybeSingle();
+                    if (!error) return data || null;
+                    console.warn("Supabase SDK read warning, fallback REST:", error);
+                } catch (e) {
+                    console.warn("Supabase SDK read error, fallback REST:", e);
+                }
+            }
+            const res = await fetch(`${SUPABASE_PROJECT_URL}/rest/v1/ziarah_data?id=eq.main&select=*`, {
+                method: 'GET',
+                headers: getSupabaseHeaders({ 'Accept': 'application/json' }),
+                cache: 'no-store'
+            });
+            if (!res.ok) {
+                const errText = await res.text().catch(() => '');
+                throw new Error(`HTTP ${res.status} ${errText}`.trim());
+            }
+            const rows = await res.json();
+            return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+        }
+
+        async function supabaseUpsertMainRow(payload) {
+            if (!supabaseAnonKey) throw new Error('Anon Key Supabase kosong');
+            if (supabaseClient) {
+                try {
+                    const { error } = await supabaseClient.from('ziarah_data').upsert(payload);
+                    if (!error) return { ok: true };
+                    console.warn("Supabase SDK upsert warning, fallback REST:", error);
+                } catch (e) {
+                    console.warn("Supabase SDK upsert error, fallback REST:", e);
+                }
+            }
+            const res = await fetch(`${SUPABASE_PROJECT_URL}/rest/v1/ziarah_data`, {
+                method: 'POST',
+                headers: getSupabaseHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                const errText = await res.text().catch(() => '');
+                throw new Error(`HTTP ${res.status} ${errText}`.trim());
+            }
+            return { ok: true };
+        }
+
+        function setCloudMetaFromRow(row) {
+            const d = (row && row.data) ? row.data : null;
+            const count = getDatasetCount(d);
+            lastKnownCloudCount = count;
+            lastCloudMeta = {
+                state: 'connected',
+                count: count,
+                participantsCount: d && Array.isArray(d.participants) ? d.participants.length : 0,
+                hotelCount: d && Array.isArray(d.hotelRooms) ? d.hotelRooms.length : 0,
+                kaosCount: d && Array.isArray(d.kaosData) ? d.kaosData.length : 0,
+                pendampingCount: d && Array.isArray(d.pendampingData) ? d.pendampingData.length : 0,
+                belumBisCount: d && Array.isArray(d.siswaBelumBis) ? d.siswaBelumBis.length : 0,
+                updatedAt: row ? row.updated_at : null,
+                updatedBy: row ? row.updated_by : null
+            };
+            if (row && row.updated_at) {
+                lastCloudUpdatedAtSeen = row.updated_at;
+            }
+            updateCloudPillUI();
+        }
+
+        async function refreshCloudSummaryOnly() {
+            try {
+                const row = await supabaseReadMainRow();
+                isSupabaseConnected = true;
+                setCloudMetaFromRow(row);
+                updateSyncStatusUI();
+            } catch (e) {
+                lastCloudMeta.state = 'offline';
+                updateCloudPillUI();
+            }
+        }
 
         function initSupabase() {
             if (!supabaseAnonKey) {
+                lastCloudMeta.state = 'offline';
                 updateSyncStatusUI();
+                updateCloudPillUI();
                 return;
             }
             try {
                 if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
                     supabaseClient = window.supabase.createClient(SUPABASE_PROJECT_URL, supabaseAnonKey);
-                    isSupabaseConnected = true;
-                    updateSyncStatusUI();
 
-                    // Ambil data pertama kali dari Supabase
-                    loadDataFromSupabase();
-
-                    // Pasang Realtime WebSocket Channel
+                    // Pasang Realtime WebSocket Channel (filter by unique device ID, bukan nama PC yang sama!)
                     supabaseClient
                         .channel('ziarah-realtime-channel')
                         .on('postgres_changes', { event: '*', schema: 'public', table: 'ziarah_data', filter: 'id=eq.main' }, payload => {
                             if (payload.new && payload.new.data) {
                                 const serverData = payload.new.data;
-                                const updatedBy = payload.new.updated_by || 'PC Lain';
-                                if (updatedBy !== currentOperator.name) {
-                                    applyIncomingData(serverData, updatedBy);
+                                const updatedBy = payload.new.updated_by || 'Komputer Lain';
+                                const senderClientId = serverData._clientId || '';
+                                setCloudMetaFromRow(payload.new);
+                                if (senderClientId !== getDeviceClientId()) {
+                                    // Cegah realtime event kosong menimpa data lokal
+                                    if (getDatasetCount(serverData) > 0 || getLocalDatasetCount() === 0) {
+                                        saveLocalRecoverySnapshot('before-realtime-sync');
+                                        applyIncomingData(serverData, updatedBy, false);
+                                    }
                                 }
                             }
                         })
                         .subscribe();
                 }
             } catch (err) {
-                console.warn("Supabase init error:", err);
-                isSupabaseConnected = false;
-                updateSyncStatusUI();
+                console.warn("Supabase SDK init error (akan pakai REST API fallback):", err);
             }
         }
 
@@ -7561,82 +7857,152 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
             localStorage.setItem('supabase_anon_key', supabaseAnonKey);
             showToast("Menghubungkan ke Supabase Cloud...", "info");
             initSupabase();
-
-            setTimeout(async () => {
-                await saveToSupabase();
-                showToast("Berhasil terhubung ke Supabase Cloud! Realtime Multi-PC Aktif.", "success");
-            }, 600);
+            await loadDataFromSupabase(true);
         }
 
-        async function loadDataFromSupabase() {
-            if (!supabaseClient) return;
+        async function pullDataFromCloudNow(showFeedback = true) {
+            const iconEl = document.getElementById('icon-pull-cloud');
+            if (iconEl) iconEl.classList.add('fa-spin');
+            lastCloudMeta.state = 'syncing';
+            updateCloudPillUI();
+
             try {
-                const { data, error } = await supabaseClient
-                    .from('ziarah_data')
-                    .select('*')
-                    .eq('id', 'main')
-                    .maybeSingle();
-
-                if (error) {
-                    console.warn("Supabase read error:", error);
-                    return;
-                }
-
-                if (data && data.data) {
-                    const serverData = data.data;
-                    const merged = { ...serverData };
-                    // Amankan: Jika lokal ada data tapi di cloud masih kosong, jangan timpa dengan array kosong
-                    if ((!merged.participants || merged.participants.length === 0) && participants && participants.length > 0) {
-                        merged.participants = participants;
-                    }
-                    if ((!merged.hotelRooms || merged.hotelRooms.length === 0) && hotelRooms && hotelRooms.length > 0) {
-                        merged.hotelRooms = hotelRooms;
-                    }
-                    if ((!merged.kaosData || merged.kaosData.length === 0) && kaosData && kaosData.length > 0) {
-                        merged.kaosData = kaosData;
-                    }
-                    if ((!merged.pendampingData || merged.pendampingData.length === 0) && pendampingData && pendampingData.length > 0) {
-                        merged.pendampingData = pendampingData;
-                    }
-
-                    if (serverData.settings) {
-                        if (serverData.settings.waBendaharaPhone && !localStorage.getItem('wa_bendahara_phone')) {
-                            localStorage.setItem('wa_bendahara_phone', serverData.settings.waBendaharaPhone);
-                        }
-                        if (serverData.settings.waBendaharaName && (!localStorage.getItem('wa_bendahara_name') || localStorage.getItem('wa_bendahara_name') === 'Bendahara Panitia' || localStorage.getItem('wa_bendahara_name') === 'Grup WhatsApp Panitia')) {
-                            localStorage.setItem('wa_bendahara_name', serverData.settings.waBendaharaName);
-                        }
-                        if (serverData.settings.waGroupName && !localStorage.getItem('wa_group_name')) {
-                            localStorage.setItem('wa_group_name', serverData.settings.waGroupName);
-                        }
-                        if (serverData.settings.waGroupLink && !localStorage.getItem('wa_group_link')) {
-                            localStorage.setItem('wa_group_link', serverData.settings.waGroupLink);
-                        }
-                        updateWASettingsUI();
-                    }
-
-                    applyIncomingData(merged, data.updated_by || 'Cloud', true);
-                    isSupabaseConnected = true;
-                    updateSyncStatusUI();
-
-                    // Jika ada merge data lokal yang dikirim ke cloud
-                    if (JSON.stringify(merged) !== JSON.stringify(serverData)) {
-                        await saveToSupabase();
-                    }
-                } else {
-                    await saveToSupabase();
-                }
-            } catch (err) {
-                console.warn("Supabase fetch failed:", err);
+                await loadDataFromSupabase(showFeedback);
+            } finally {
+                if (iconEl) iconEl.classList.remove('fa-spin');
             }
         }
 
-        async function saveToSupabase() {
-            if (!supabaseClient) return;
+        async function pushLocalToCloudNow() {
+            const localCount = getLocalDatasetCount();
+            if (localCount === 0) {
+                showToast("Data di komputer ini masih kosong! Tidak bisa mengirim data kosong ke Cloud agar data di Cloud tidak terhapus.", "warning");
+                return;
+            }
+            if (!confirm(`Kirim seluruh data di komputer ini (${(participants || []).length} siswa di bis, ${(kaosData || []).length} data kaos, ${(hotelRooms || []).length} kamar) ke Cloud sekarang?`)) {
+                return;
+            }
+            hasUserModifiedLocalData = true;
+            const res = await saveToSupabase(true);
+            if (res && res.ok) {
+                hasUnsavedChanges = false;
+                updateSaveUI();
+                showToast(`Berhasil mengirim ${(participants || []).length} data siswa & seluruh data ke Cloud!`, "success");
+                await refreshCloudSummaryOnly();
+            } else {
+                showToast("Gagal mengirim ke Cloud: " + (res && res.error ? res.error : 'Cek koneksi internet'), "error");
+            }
+        }
+
+        async function loadDataFromSupabase(manualTrigger = false) {
+            try {
+                lastCloudMeta.state = 'syncing';
+                updateCloudPillUI();
+
+                const row = await supabaseReadMainRow();
+                isSupabaseConnected = true;
+                isInitialCloudCheckDone = true;
+                setCloudMetaFromRow(row);
+                updateSyncStatusUI();
+
+                const localCount = getLocalDatasetCount();
+                const serverData = (row && row.data) ? row.data : null;
+                const cloudCount = getDatasetCount(serverData);
+
+                // KASUS 1: Cloud memiliki data & komputer ini kosong (komputer lain baru dibuka)
+                if (cloudCount > 0 && localCount === 0) {
+                    applyIncomingData(serverData, row.updated_by || 'Komputer Input', !manualTrigger);
+                    hasUnsavedChanges = false;
+                    updateSaveUI();
+                    showToast(`Berhasil menarik ${(serverData.participants || []).length} data siswa dari Cloud!`, "success");
+                    return;
+                }
+
+                // KASUS 2: Komputer ini punya data (komputer input data) & Cloud masih kosong
+                if (localCount > 0 && cloudCount === 0) {
+                    const pushRes = await saveToSupabase(true);
+                    if (pushRes && pushRes.ok) {
+                        showToast(`Data komputer ini (${(participants || []).length} siswa) otomatis diamankan ke Cloud!`, "success");
+                    }
+                    return;
+                }
+
+                // KASUS 3: Baik lokal maupun Cloud sama-sama kosong
+                if (localCount === 0 && cloudCount === 0) {
+                    if (manualTrigger) {
+                        showToast("Cloud terhubung, tetapi belum ada data yang disimpan ke Cloud dari komputer input data.", "warning");
+                    }
+                    return;
+                }
+
+                // KASUS 4: Keduanya punya data -> Gabungkan secara aman agar tidak pernah menghapus data
+                const merged = Object.assign({}, serverData);
+                if ((!merged.participants || merged.participants.length === 0) && participants && participants.length > 0) merged.participants = participants;
+                if ((!merged.hotelRooms || merged.hotelRooms.length === 0) && hotelRooms && hotelRooms.length > 0) merged.hotelRooms = hotelRooms;
+                if ((!merged.kaosData || merged.kaosData.length === 0) && kaosData && kaosData.length > 0) merged.kaosData = kaosData;
+                if ((!merged.pendampingData || merged.pendampingData.length === 0) && pendampingData && pendampingData.length > 0) merged.pendampingData = pendampingData;
+                if ((!merged.siswaBelumBis || merged.siswaBelumBis.length === 0) && siswaBelumBis && siswaBelumBis.length > 0) merged.siswaBelumBis = siswaBelumBis;
+
+                const cloudTimeMs = (row && row.updated_at) ? new Date(row.updated_at).getTime() : 0;
+                const localTimeRaw = localStorage.getItem('ziarah_last_saved_time');
+                const localTimeMs = localTimeRaw ? new Date(localTimeRaw).getTime() : 0;
+
+                if (manualTrigger) {
+                    if (cloudCount < localCount) {
+                        if (!confirm(`Data di komputer ini (${localCount} entri) lebih banyak dari data di Cloud (${cloudCount} entri).\n\nKlik OK untuk tetap menarik data Cloud (cadangan otomatis disimpan), atau Batal untuk mempertahankan data komputer ini.`)) {
+                            return;
+                        }
+                    }
+                    saveLocalRecoverySnapshot('before-manual-pull');
+                    applyIncomingData(merged, row.updated_by || 'Cloud', false);
+                    hasUnsavedChanges = false;
+                    updateSaveUI();
+                    showToast(`Data terbaru berhasil ditarik dari Cloud (${(merged.participants || []).length} siswa di bis)!`, "success");
+                    return;
+                }
+
+                // Sinkronisasi otomatis: jangan timpa komputer input jika data lokal lebih banyak atau lebih baru
+                if (localCount > cloudCount && localTimeMs >= cloudTimeMs) {
+                    await saveToSupabase(true);
+                    return;
+                }
+
+                if (cloudTimeMs > localTimeMs && cloudCount >= localCount) {
+                    saveLocalRecoverySnapshot('before-auto-cloud-pull');
+                    applyIncomingData(merged, row.updated_by || 'Cloud', true);
+                    if (JSON.stringify(merged) !== JSON.stringify(serverData)) {
+                        await saveToSupabase(true);
+                    }
+                } else if (JSON.stringify(merged) !== JSON.stringify(serverData)) {
+                    await saveToSupabase(true);
+                }
+            } catch (err) {
+                console.warn("Supabase fetch failed:", err);
+                isSupabaseConnected = false;
+                lastCloudMeta.state = 'offline';
+                updateSyncStatusUI();
+                updateCloudPillUI();
+                if (manualTrigger) {
+                    showToast("Gagal menarik data dari Cloud: " + (err.message || 'Cek koneksi internet Anda'), "error");
+                }
+            }
+        }
+
+        async function saveToSupabase(forceAllowEmpty = false) {
+            if (!supabaseAnonKey) {
+                return { ok: false, error: 'Anon Key belum diatur' };
+            }
+            const localCount = getLocalDatasetCount();
+            // PROTEKSI ANTI-BOCOR: Komputer kosong dilarang menimpa Cloud
+            if (localCount === 0 && !forceAllowEmpty) {
+                return { ok: false, blockedEmptyOverwrite: true, error: 'Data kosong tidak diizinkan menimpa Cloud' };
+            }
+
             try {
                 const payload = {
                     id: 'main',
                     data: {
+                        _clientId: getDeviceClientId(),
                         participants: participants,
                         hotelRooms: hotelRooms,
                         kaosData: kaosData,
@@ -7653,54 +8019,64 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                     updated_at: new Date().toISOString(),
                     updated_by: currentOperator.name || 'Operator'
                 };
-                const { error } = await supabaseClient.from('ziarah_data').upsert(payload);
-                if (error) {
-                    console.warn("Supabase upsert error:", error);
-                } else {
-                    isSupabaseConnected = true;
-                    updateSyncStatusUI();
-                }
+
+                await supabaseUpsertMainRow(payload);
+                isSupabaseConnected = true;
+                setCloudMetaFromRow(payload);
+                updateSyncStatusUI();
+                return { ok: true, syncedCount: (participants || []).length };
             } catch (err) {
                 console.warn("Supabase save error:", err);
+                lastCloudMeta.state = 'offline';
+                updateCloudPillUI();
+                return { ok: false, error: err.message || 'Gagal simpan ke Cloud' };
             }
         }
 
-        function applyIncomingData(data, sourceName, isInitial = false) {
+        function applyIncomingData(data, sourceName, isInitial = false, forceSaveToStorage = true) {
             if (!data) return;
-            if (Array.isArray(data.participants)) participants = data.participants;
-            if (Array.isArray(data.hotelRooms)) hotelRooms = data.hotelRooms;
-            if (Array.isArray(data.kaosData)) kaosData = data.kaosData;
-            if (Array.isArray(data.pendampingData)) pendampingData = data.pendampingData;
-            if (Array.isArray(data.siswaBelumBis)) siswaBelumBis = data.siswaBelumBis;
 
-            // Pastikan aturan Siswa Tidak Ikut tetap ditegakkan saat menerima update multi-PC
-            if (typeof syncSiswaTidakIkutEnforcement === 'function') {
-                syncSiswaTidakIkutEnforcement(true);
-            }
-
-            if (data.settings) {
-                if (data.settings.waBendaharaPhone !== undefined && !localStorage.getItem('wa_bendahara_phone')) {
-                    localStorage.setItem('wa_bendahara_phone', data.settings.waBendaharaPhone);
-                }
-                if (data.settings.waBendaharaName && (!localStorage.getItem('wa_bendahara_name') || localStorage.getItem('wa_bendahara_name') === 'Bendahara Panitia' || localStorage.getItem('wa_bendahara_name') === 'Grup WhatsApp Panitia')) {
-                    localStorage.setItem('wa_bendahara_name', data.settings.waBendaharaName);
-                }
-                if (data.settings.waGroupName && !localStorage.getItem('wa_group_name')) {
-                    localStorage.setItem('wa_group_name', data.settings.waGroupName);
-                }
-                if (data.settings.waGroupLink && !localStorage.getItem('wa_group_link')) {
-                    localStorage.setItem('wa_group_link', data.settings.waGroupLink);
-                }
-                updateWASettingsUI();
-            }
-
+            suppressCloudBroadcast = true;
             try {
-                localStorage.setItem('busZiarahDataV6', JSON.stringify(participants));
-                localStorage.setItem('hotelRoomsDataV1', JSON.stringify(hotelRooms));
-                localStorage.setItem('kaosDataV1', JSON.stringify(kaosData));
-                localStorage.setItem('pendampingDataV1', JSON.stringify(pendampingData));
-                localStorage.setItem('siswaBelumBisDataV1', JSON.stringify(siswaBelumBis));
-            } catch (e) {}
+                if (Array.isArray(data.participants)) participants = data.participants;
+                if (Array.isArray(data.hotelRooms)) hotelRooms = data.hotelRooms;
+                if (Array.isArray(data.kaosData)) kaosData = data.kaosData;
+                if (Array.isArray(data.pendampingData)) pendampingData = data.pendampingData;
+                if (Array.isArray(data.siswaBelumBis)) siswaBelumBis = data.siswaBelumBis;
+
+                // Pastikan aturan Siswa Tidak Ikut tetap ditegakkan tanpa memicu broadcast loop
+                if (typeof syncSiswaTidakIkutEnforcement === 'function') {
+                    syncSiswaTidakIkutEnforcement(true);
+                }
+
+                if (data.settings) {
+                    if (data.settings.waBendaharaPhone !== undefined && !localStorage.getItem('wa_bendahara_phone')) {
+                        localStorage.setItem('wa_bendahara_phone', data.settings.waBendaharaPhone);
+                    }
+                    if (data.settings.waBendaharaName && (!localStorage.getItem('wa_bendahara_name') || localStorage.getItem('wa_bendahara_name') === 'Bendahara Panitia' || localStorage.getItem('wa_bendahara_name') === 'Grup WhatsApp Panitia')) {
+                        localStorage.setItem('wa_bendahara_name', data.settings.waBendaharaName);
+                    }
+                    if (data.settings.waGroupName && !localStorage.getItem('wa_group_name')) {
+                        localStorage.setItem('wa_group_name', data.settings.waGroupName);
+                    }
+                    if (data.settings.waGroupLink && !localStorage.getItem('wa_group_link')) {
+                        localStorage.setItem('wa_group_link', data.settings.waGroupLink);
+                    }
+                    updateWASettingsUI();
+                }
+
+                if (forceSaveToStorage) {
+                    try {
+                        localStorage.setItem('busZiarahDataV6', JSON.stringify(participants));
+                        localStorage.setItem('hotelRoomsDataV1', JSON.stringify(hotelRooms));
+                        localStorage.setItem('kaosDataV1', JSON.stringify(kaosData));
+                        localStorage.setItem('pendampingDataV1', JSON.stringify(pendampingData));
+                        localStorage.setItem('siswaBelumBisDataV1', JSON.stringify(siswaBelumBis));
+                    } catch (e) {}
+                }
+            } finally {
+                suppressCloudBroadcast = false;
+            }
 
             const inputModal = document.getElementById('input-modal');
             const isEditing = inputModal && !inputModal.classList.contains('hidden');
@@ -7708,7 +8084,7 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                 renderAllViews();
             }
 
-            if (!isInitial && sourceName && sourceName !== currentOperator.name) {
+            if (!isInitial && sourceName && sourceName !== 'Snapshot Lokal' && sourceName !== 'Impor Cadangan') {
                 showToast(`Data otomatis disinkronkan dari ${sourceName}!`, "info");
             }
         }
@@ -7742,19 +8118,19 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                 if (btn) btn.className = 'hidden';
                 if (textEl) textEl.innerHTML = `<i class="fa-solid fa-bolt text-emerald-400 mr-1"></i> Multi-PC: Supabase Realtime (Aktif)`;
                 if (boxTitle) boxTitle.innerText = "Supabase Cloud Realtime Aktif!";
-                if (boxDesc) boxDesc.innerText = "Seluruh PC 1, 2, 3, 4 terhubung secara real-time via Supabase Cloud. Setiap perubahan otomatis sinkron detik itu juga.";
+                if (boxDesc) boxDesc.innerText = "Seluruh PC terhubung secara real-time via Supabase Cloud dengan proteksi anti-timpa kosong.";
                 if (statusBox) statusBox.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-200 mb-6 flex items-start gap-3';
             } else if (isServerConnected) {
                 if (btn) btn.className = 'hidden';
                 if (textEl) textEl.innerHTML = `<i class="fa-solid fa-network-wired mr-1"></i> Multi-PC: Server LAN Aktif`;
                 if (boxTitle) boxTitle.innerText = "Server Pusat LAN Terhubung";
-                if (boxDesc) boxDesc.innerText = `Data tersinkronkan antar PC 1, 2, 3, 4 melalui ${serverSyncUrl}.`;
+                if (boxDesc) boxDesc.innerText = `Data tersinkronkan antar PC melalui ${serverSyncUrl}.`;
                 if (statusBox) statusBox.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-200 mb-6 flex items-start gap-3';
             } else {
                 if (btn) btn.className = 'hidden';
-                if (textEl) textEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Multi-PC: Belum Terhubung (Klik Di Sini)`;
+                if (textEl) textEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> Multi-PC: Belum Terhubung`;
                 if (boxTitle) boxTitle.innerText = "Belum Terhubung Database Multi-PC";
-                if (boxDesc) boxDesc.innerText = "Silakan masukkan Anon Key Supabase di bawah untuk mengaktifkan sinkronisasi otomatis antar PC 1, 2, 3, 4.";
+                if (boxDesc) boxDesc.innerText = "Pastikan koneksi internet aktif untuk sinkronisasi otomatis ke Supabase Cloud.";
                 if (statusBox) statusBox.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-200 mb-6 flex items-start gap-3';
             }
         }
@@ -7783,8 +8159,10 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                     const serverTime = data.lastUpdated ? new Date(data.lastUpdated).getTime() : 0;
                     
                     if (isInitial || (serverTime > lastSyncTimestamp && !isSyncingToServer)) {
-                        applyIncomingData(data, data.updatedBy || 'Server LAN', isInitial);
-                        lastSyncTimestamp = serverTime || Date.now();
+                        if (getDatasetCount(data) > 0 || getLocalDatasetCount() === 0) {
+                            applyIncomingData(data, data.updatedBy || 'Server LAN', isInitial);
+                            lastSyncTimestamp = serverTime || Date.now();
+                        }
                     }
 
                     isServerConnected = true;
@@ -7797,10 +8175,15 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
         }
 
         function broadcastMultiPCSync(sourceName = "Perubahan Data") {
-            // 1. Simpan ke Supabase jika terhubung
-            if (isSupabaseConnected) {
-                saveToSupabase();
-            }
+            if (suppressCloudBroadcast) return;
+
+            // Debounce agar 5 pemanggilan beruntun hanya mengirim 1 permintaan sinkronisasi bersih
+            if (cloudBroadcastTimer) clearTimeout(cloudBroadcastTimer);
+            cloudBroadcastTimer = setTimeout(() => {
+                if (getLocalDatasetCount() > 0) {
+                    saveToSupabase(false);
+                }
+            }, 350);
 
             // 2. Simpan ke Server LAN jika aktif
             if (serverSyncUrl && isServerConnected) {
@@ -7809,6 +8192,7 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                     hotelRooms: hotelRooms,
                     kaosData: kaosData,
                     pendampingData: pendampingData,
+                    siswaBelumBis: siswaBelumBis,
                     lastUpdated: new Date().toISOString(),
                     updatedBy: currentOperator.name || 'Operator'
                 };
@@ -7891,13 +8275,15 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = async function(e) {
                 try {
                     const data = JSON.parse(e.target.result);
                     if (Array.isArray(data.participants) || Array.isArray(data.kaosData) || Array.isArray(data.siswaBelumBis)) {
-                        applyIncomingData(data, "Impor Cadangan", false);
-                        broadcastMultiPCSync("Impor Cadangan JSON");
-                        showToast("Data cadangan berhasil dipulihkan & disinkronkan!", "success");
+                        saveLocalRecoverySnapshot('before-import-json');
+                        applyIncomingData(data, "Impor Cadangan", false, true);
+                        hasUserModifiedLocalData = true;
+                        await saveToSupabase(true);
+                        showToast("Data cadangan berhasil dipulihkan & dikirim ke Cloud!", "success");
                         if (typeof closeModalById === "function") closeModalById("backup-modal");
                         if (typeof notifyDataChanged === "function") notifyDataChanged("import");
                     } else {
@@ -7915,6 +8301,7 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
         // APPLICATION INITIALIZATION
         // ============================================================
         window.onload = async () => {
+            getDeviceClientId();
             if (typeof updateFileSaveStatusUI === "function") updateFileSaveStatusUI();
             initOperatorSession();
             
@@ -7929,9 +8316,23 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
             }
 
             updateWASettingsUI();
+
+            // Jalankan enforcement tanpa memicu Cloud broadcast sebelum sinkronisasi awal selesai
+            suppressCloudBroadcast = true;
+            try {
+                if (typeof syncSiswaTidakIkutEnforcement === 'function') {
+                    syncSiswaTidakIkutEnforcement(true);
+                }
+            } finally {
+                suppressCloudBroadcast = false;
+            }
+
+            renderBusSelector();
+            switchBus(1);
             
-            // Inisialisasi Supabase Cloud
+            // Inisialisasi Supabase Cloud & langsung tarik/sinkronkan data
             initSupabase();
+            await loadDataFromSupabase(false);
 
             // Deteksi otomatis URL server lokal jika dibuka via HTTP
             if (window.location.protocol.startsWith('http')) {
@@ -7942,24 +8343,42 @@ _Mohon dicatat & direkap ke pembukuan kas/manifest. Terima kasih._`;
                 else serverSyncUrl = 'http://192.168.100.74:8080';
             }
 
-            if (typeof syncSiswaTidakIkutEnforcement === 'function') {
-                syncSiswaTidakIkutEnforcement(true);
-            }
-
-            renderBusSelector();
-            switchBus(1);
-
-            // Jika Supabase belum aktif, coba cek server lokal LAN
+            // Jika Supabase belum terhubung, coba cek server lokal LAN
             if (!isSupabaseConnected) {
                 await loadDataFromServer(true);
             }
 
-            // Polling cadangan untuk server lokal jika tidak ada Supabase
-            setInterval(() => {
+            // Auto sinkron jika koneksi internet baru tersambung
+            window.addEventListener('online', () => {
+                loadDataFromSupabase(false);
+            });
+
+            // Auto-check Cloud setiap 15 detik agar komputer lain otomatis menerima update walau WebSocket terputus
+            setInterval(async () => {
+                if (navigator.onLine) {
+                    try {
+                        const row = await supabaseReadMainRow();
+                        isSupabaseConnected = true;
+                        setCloudMetaFromRow(row);
+                        const localCount = getLocalDatasetCount();
+                        const serverData = (row && row.data) ? row.data : null;
+                        const cloudCount = getDatasetCount(serverData);
+                        const senderClientId = (serverData && serverData._clientId) ? serverData._clientId : '';
+                        if (row && row.updated_at && senderClientId !== getDeviceClientId()) {
+                            const cloudTimeMs = new Date(row.updated_at).getTime();
+                            const localTimeRaw = localStorage.getItem('ziarah_last_saved_time');
+                            const localTimeMs = localTimeRaw ? new Date(localTimeRaw).getTime() : 0;
+                            if ((localCount === 0 && cloudCount > 0) || (cloudTimeMs > localTimeMs && cloudCount >= localCount && !hasUnsavedChanges)) {
+                                saveLocalRecoverySnapshot('before-poll-sync');
+                                applyIncomingData(serverData, row.updated_by || 'Komputer Lain', false);
+                            }
+                        }
+                    } catch (e) {}
+                }
                 if (!isSupabaseConnected && !isSyncingToServer) {
                     loadDataFromServer(false);
                 }
-            }, 4000);
+            }, 15000);
 
             // Pintasan keyboard opsional (Ctrl+Alt+S untuk Sinkronisasi, Ctrl+Alt+O untuk Operator)
             window.addEventListener('keydown', (e) => {
